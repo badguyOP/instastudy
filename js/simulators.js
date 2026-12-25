@@ -1,11 +1,12 @@
 // ============================================================
-// InstaStudy Interactive Card Simulators (64 labs across 8 tracks)
+// InstaStudy Interactive Card Simulators (75 labs across 9 tracks)
 // Pure vanilla JS, zero dependencies, instant live feedback.
 // ============================================================
 import { SIMS_MAP as BE_PE_MAP, SIMS_PDF as BE_PE_PDF, renderSim as renderBePe, updateSim as updateBePe, clickSim as clickBePe } from './sim-backend-prompt.js';
 import { SIMS_MAP as P2P_SQL_MAP, SIMS_PDF as P2P_SQL_PDF, renderSim as renderP2pSql, updateSim as updateP2pSql, clickSim as clickP2pSql } from './sim-p2p-sql.js';
 import { SIMS_MAP as SZ_FMVA_MAP, SIMS_PDF as SZ_FMVA_PDF, renderSim as renderSzFmva, updateSim as updateSzFmva, clickSim as clickSzFmva } from './sim-sizing-fmva.js';
 import { SIMS_MAP as LIFE_INNER_MAP, SIMS_PDF as LIFE_INNER_PDF, renderSim as renderLifeInner, updateSim as updateLifeInner, clickSim as clickLifeInner } from './sim-life-inner.js';
+import { SIMS_MAP as MONEY_MAP, SIMS_PDF as MONEY_PDF, renderSim as renderMoney, updateSim as updateMoney, clickSim as clickMoney } from './sim-money.js';
 
 export const CARD_SIMS = {
   'sz-11':  { simId: 'sim-tam-sam-som', title: 'Try it: Live TAM → SAM → SOM Filter' },
@@ -24,7 +25,8 @@ export const CARD_SIMS = {
   ...BE_PE_MAP,
   ...P2P_SQL_MAP,
   ...SZ_FMVA_MAP,
-  ...LIFE_INNER_MAP
+  ...LIFE_INNER_MAP,
+  ...MONEY_MAP
 };
 
 export const SIM_PDF_SUMMARY = {
@@ -44,7 +46,8 @@ export const SIM_PDF_SUMMARY = {
   ...BE_PE_PDF,
   ...P2P_SQL_PDF,
   ...SZ_FMVA_PDF,
-  ...LIFE_INNER_PDF
+  ...LIFE_INNER_PDF,
+  ...MONEY_PDF
 };
 
 const slider = (key, label, min, max, step, val, unit = '') => `
@@ -329,6 +332,7 @@ export function renderSimulatorMarkup(simId, cardId) {
         ?? renderP2pSql(simId, cardId)
         ?? renderSzFmva(simId, cardId)
         ?? renderLifeInner(simId, cardId)
+        ?? renderMoney(simId, cardId)
         ?? '<p class="slide-body-text">Simulator unavailable.</p>';
   }
 
@@ -623,7 +627,8 @@ export function updateSimulator(el) {
       updateBePe(simId, el, helpers)
         || updateP2pSql(simId, el, helpers)
         || updateSzFmva(simId, el, helpers)
-        || updateLifeInner(simId, el, helpers);
+        || updateLifeInner(simId, el, helpers)
+        || updateMoney(simId, el, helpers);
       break;
   }
 }
@@ -636,6 +641,7 @@ export function handleSimClick(el, btnAction) {
     || clickP2pSql(simId, el, btnAction, helpers)
     || clickSzFmva(simId, el, btnAction, helpers)
     || clickLifeInner(simId, el, btnAction, helpers)
+    || clickMoney(simId, el, btnAction, helpers)
   ) {
     return;
   }

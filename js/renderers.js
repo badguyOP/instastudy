@@ -100,8 +100,8 @@ export function renderSlide(slide, index, total, card, topic, state) {
           </span>
           <span class="slide-counter-chip">${counter}</span>
         </div>
-        <div style="position:relative; z-index:2; margin-top:26px;">
-          <h2 class="cover-hook" style="font-size:clamp(26px,5.4vw,33px); margin-bottom:10px;">${escapeHtml(slide.title || 'Key Takeaways')}</h2>
+        <div class="takeaways-body">
+          <h2 class="cover-hook cover-hook-takeaways">${escapeHtml(slide.title || 'Key Takeaways')}</h2>
           <ul class="takeaways-list">
             ${(slide.bullets || []).map((b) => `<li><span class="takeaway-check">✓</span><span>${escapeHtml(b)}</span></li>`).join('')}
           </ul>
@@ -124,7 +124,7 @@ export function renderSlide(slide, index, total, card, topic, state) {
   switch (slide.type) {
     case 'sim':
       inner = `
-        <h3 class="slide-heading" style="font-size:20px; margin-bottom:8px;">${escapeHtml(slide.title)}</h3>
+        <h3 class="slide-heading slide-heading-sm">${escapeHtml(slide.title)}</h3>
         ${renderSimulatorMarkup(slide.simId, card.id)}`;
       break;
 
@@ -263,7 +263,7 @@ export function renderSlide(slide, index, total, card, topic, state) {
       const hasAnswered = answered !== undefined && answered !== null;
       const letters = ['A', 'B', 'C', 'D'];
       inner = `
-        <h3 class="slide-heading" style="font-size:21px;">Quick Check</h3>
+        <h3 class="slide-heading slide-heading-md">Quick Check</h3>
         <p class="quiz-question">${escapeHtml(slide.question)}</p>
         <div class="quiz-options">
           ${(slide.options || []).map((opt, oi) => {

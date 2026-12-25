@@ -9,6 +9,7 @@ import { SIZING_DIAGRAMS } from './diagrams-sizing.js';
 import { LIFE_DIAGRAMS } from './diagrams-life.js';
 import { INNER_DIAGRAMS } from './diagrams-inner.js';
 import { SQL_DIAGRAMS } from './diagrams-sql.js';
+import { MONEY_DIAGRAMS } from './diagrams-money.js';
 
 export function renderCoverPattern(pattern, accentGlow = '#c084fc') {
   switch (pattern) {
@@ -130,5 +131,6 @@ export const DIAGRAM_BUILDERS = {
   ...SIZING_DIAGRAMS,
   ...LIFE_DIAGRAMS,
   ...INNER_DIAGRAMS,
-  ...SQL_DIAGRAMS
+  ...SQL_DIAGRAMS,
+  ...MONEY_DIAGRAMS
 };

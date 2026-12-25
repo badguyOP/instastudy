@@ -12,6 +12,7 @@ import { SIZING_CARDS } from './sizing-cards.js';
 import { LIFE_CARDS } from './life-cards.js';
 import { INNER_CARDS } from './inner-cards.js';
 import { SQL_CARDS } from './sql-cards.js';
+import { MONEY_CARDS } from './money-cards.js';
 import { DEEP_BACKEND } from './deep-backend.js';
 import { DEEP_P2P } from './deep-p2p.js';
 import { DEEP_PROMPT } from './deep-prompt.js';
@@ -63,21 +64,22 @@ function enrichCard(card) {
 }
 
 export const SYLLABUS_META = {
-  title: 'InstaStudy — 8-Track Visual Learning Library',
-  subtitle: '244 visual carousel decks across 8 complete tracks with briefs, diagrams, illustrations, 64 interactive labs, quizzes & PDF export',
+  title: 'InstaStudy — 9-Track Visual Learning Library',
+  subtitle: '269 visual carousel decks across 9 complete tracks with briefs, diagrams, illustrations, 75 interactive labs, quizzes & PDF export',
   isMock: false
 };
 
 export const TRACKS = [
   { id: 'all', label: 'All Tracks' },
   { id: 'backend', label: 'Backend & Systems' },
-  { id: 'p2p', label: 'P2P AI Inference' },
+  { id: 'p2p', label: 'P2P AI Inference (ELI5)' },
   { id: 'prompt', label: 'Prompt Engineering' },
   { id: 'fmva', label: 'CFI FMVA Playbook' },
   { id: 'sizing', label: 'Sizing Lab' },
   { id: 'life', label: 'Life & Mental Models' },
   { id: 'inner', label: 'Razors & Inner Game' },
-  { id: 'sql', label: 'Big-Co SQL' }
+  { id: 'sql', label: 'Big-Co SQL' },
+  { id: 'money', label: 'Money' }
 ];
 
 export const TOPICS = [
@@ -320,6 +322,33 @@ export const TOPICS = [
     id: 'sql-perf', track: 'sql', name: 'Plans & Big-Co', monogram: '⚡',
     accent: '#6d28d9', glow: '#d8b4fe', dot: '#a855f7', tintBg: 'rgba(168, 85, 247, 0.22)',
     pattern: 'dots', gradient: 'radial-gradient(circle at 72% 24%, #5b21b6 0%, #2e1065 52%, #14072b 100%)'
+  },
+
+  // ---- Track 9: Money — Wealth, Investing & Psychology (25 Decks) ----
+  {
+    id: 'mn-foundations', track: 'money', name: 'Wealth Foundations', monogram: '₹',
+    accent: '#047857', glow: '#6ee7b7', dot: '#10b981', tintBg: 'rgba(16, 185, 129, 0.2)',
+    pattern: 'grid', gradient: 'radial-gradient(circle at 74% 22%, #065f46 0%, #022c22 52%, #021a14 100%)'
+  },
+  {
+    id: 'mn-value', track: 'money', name: 'Value Masters', monogram: 'M',
+    accent: '#1d4ed8', glow: '#93c5fd', dot: '#3b82f6', tintBg: 'rgba(59, 130, 246, 0.2)',
+    pattern: 'orbits', gradient: 'radial-gradient(circle at 74% 24%, #1e40af 0%, #172554 52%, #0b1330 100%)'
+  },
+  {
+    id: 'mn-risk', track: 'money', name: 'Risk & Cycles', monogram: 'Δ',
+    accent: '#b45309', glow: '#fde68a', dot: '#f59e0b', tintBg: 'rgba(245, 158, 11, 0.2)',
+    pattern: 'waves', gradient: 'radial-gradient(circle at 30% 24%, #92400e 0%, #451a03 52%, #1e0c04 100%)'
+  },
+  {
+    id: 'mn-econ', track: 'money', name: 'Trade-Offs & Mind', monogram: '⇄',
+    accent: '#0f766e', glow: '#5eead4', dot: '#2dd4bf', tintBg: 'rgba(45, 212, 191, 0.2)',
+    pattern: 'contours', gradient: 'radial-gradient(circle at 72% 24%, #115e59 0%, #063b38 52%, #041c1b 100%)'
+  },
+  {
+    id: 'mn-biases', track: 'money', name: 'Market Biases', monogram: 'ψ',
+    accent: '#9f1239', glow: '#fda4af', dot: '#fb7185', tintBg: 'rgba(251, 113, 133, 0.2)',
+    pattern: 'dots', gradient: 'radial-gradient(circle at 72% 24%, #881337 0%, #4c0519 52%, #1e050d 100%)'
   }
 ];
 
@@ -376,7 +405,13 @@ export const UNITS = [
   { id: 'sql-s2', track: 'sql', label: 'SQL · Stage 2', title: 'Relational Joins & Set Logic (3 decks)' },
   { id: 'sql-s3', track: 'sql', label: 'SQL · Stage 3', title: 'Structuring Multi-Step Queries & DML (3 decks)' },
   { id: 'sql-s4', track: 'sql', label: 'SQL · Stage 4', title: 'Analytical & Time-Series SQL (4 decks)' },
-  { id: 'sql-s5', track: 'sql', label: 'SQL · Stage 5', title: 'Warehouse Performance & Big-Co Logic (4 decks)' }
+  { id: 'sql-s5', track: 'sql', label: 'SQL · Stage 5', title: 'Warehouse Performance & Big-Co Logic (4 decks)' },
+  // Track 9: Money — Wealth, Investing & Psychology
+  { id: 'mn-m1', track: 'money', label: 'Money · M1', title: 'Wealth Foundations (5 decks)' },
+  { id: 'mn-m2', track: 'money', label: 'Money · M2', title: 'Value Investing Masters (5 decks)' },
+  { id: 'mn-m3', track: 'money', label: 'Money · M3', title: 'Risk, Probability & Cycles (5 decks)' },
+  { id: 'mn-m4', track: 'money', label: 'Money · M4', title: 'Economic Trade-Offs & Psychology (5 decks)' },
+  { id: 'mn-m5', track: 'money', label: 'Money · M5', title: 'Behavioral Biases in Markets (5 decks)' }
 ];
 
-export const CARDS = [...BACKEND_CARDS, ...P2P_CARDS, ...PROMPT_CARDS, ...FMVA_CARDS, ...SIZING_CARDS, ...LIFE_CARDS, ...INNER_CARDS, ...SQL_CARDS].map(enrichCard);
+export const CARDS = [...BACKEND_CARDS, ...P2P_CARDS, ...PROMPT_CARDS, ...FMVA_CARDS, ...SIZING_CARDS, ...LIFE_CARDS, ...INNER_CARDS, ...SQL_CARDS, ...MONEY_CARDS].map(enrichCard);
