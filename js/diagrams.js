@@ -6,6 +6,7 @@ import { P2P_DIAGRAMS } from './diagrams-p2p.js';
 import { PROMPT_DIAGRAMS } from './diagrams-prompt.js';
 import { FMVA_DIAGRAMS } from './diagrams-fmva.js';
 import { SIZING_DIAGRAMS } from './diagrams-sizing.js';
+import { LIFE_DIAGRAMS } from './diagrams-life.js';
 
 export function renderCoverPattern(pattern, accentGlow = '#c084fc') {
   switch (pattern) {
@@ -124,5 +125,6 @@ export const DIAGRAM_BUILDERS = {
   ...P2P_DIAGRAMS,
   ...PROMPT_DIAGRAMS,
   ...FMVA_DIAGRAMS,
-  ...SIZING_DIAGRAMS
+  ...SIZING_DIAGRAMS,
+  ...LIFE_DIAGRAMS
 };
