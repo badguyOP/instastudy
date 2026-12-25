@@ -7,6 +7,7 @@
 import { BACKEND_CARDS } from './backend-cards.js';
 import { P2P_CARDS } from './p2p-cards.js';
 import { PROMPT_CARDS } from './prompt-cards.js';
+import { FMVA_CARDS } from './fmva-cards.js';
 import { DEEP_BACKEND } from './deep-backend.js';
 import { DEEP_P2P } from './deep-p2p.js';
 import { DEEP_PROMPT } from './deep-prompt.js';
@@ -42,8 +43,8 @@ function enrichCard(card) {
 }
 
 export const SYLLABUS_META = {
-  title: 'Backend, P2P Inference & Prompt Eng. Syllabi',
-  subtitle: '64 visual carousel decks across Backend Systems (23), P2P AI Inference (16), and Prompt Engineering (25) with diagrams, illustrations, quizzes & PDF export',
+  title: 'Backend, P2P Inference, Prompt Eng. & FMVA Playbook',
+  subtitle: '76 visual carousel decks across 4 tracks with plain-English briefs, analogies, diagrams, illustrations, examples, quizzes & PDF export',
   isMock: false
 };
 
@@ -51,7 +52,8 @@ export const TRACKS = [
   { id: 'all', label: 'All Tracks' },
   { id: 'backend', label: 'Backend & Systems' },
   { id: 'p2p', label: 'P2P AI Inference' },
-  { id: 'prompt', label: 'Prompt Engineering' }
+  { id: 'prompt', label: 'Prompt Engineering' },
+  { id: 'fmva', label: 'CFI FMVA Playbook' }
 ];
 
 export const TOPICS = [
@@ -154,6 +156,28 @@ export const TOPICS = [
     id: 'pe-security', track: 'prompt', name: 'Security & Cost', monogram: '8',
     accent: '#b45309', glow: '#fde68a', dot: '#facc15', tintBg: 'rgba(250, 204, 21, 0.2)',
     pattern: 'dots', gradient: 'radial-gradient(circle at 72% 24%, #92400e 0%, #451a03 52%, #1d0c04 100%)'
+  },
+
+  // ---- Track 4: Selective CFI FMVA Playbook (2026) ----
+  {
+    id: 'fmva-strategy', track: 'fmva', name: 'FMVA Strategy', monogram: '$',
+    accent: '#065f46', glow: '#6ee7b7', dot: '#10b981', tintBg: 'rgba(16, 185, 129, 0.2)',
+    pattern: 'grid', gradient: 'radial-gradient(circle at 72% 24%, #065f46 0%, #022c22 52%, #021a14 100%)'
+  },
+  {
+    id: 'fmva-core', track: 'fmva', name: 'Core Modeling', monogram: 'Σ',
+    accent: '#b45309', glow: '#fde68a', dot: '#f59e0b', tintBg: 'rgba(245, 158, 11, 0.2)',
+    pattern: 'contours', gradient: 'radial-gradient(circle at 72% 24%, #92400e 0%, #451a03 52%, #1e0c04 100%)'
+  },
+  {
+    id: 'fmva-decision', track: 'fmva', name: 'Scenarios & Viz', monogram: 'Δ',
+    accent: '#1d4ed8', glow: '#93c5fd', dot: '#3b82f6', tintBg: 'rgba(59, 130, 246, 0.2)',
+    pattern: 'waves', gradient: 'radial-gradient(circle at 30% 24%, #1e40af 0%, #172554 52%, #0b1330 100%)'
+  },
+  {
+    id: 'fmva-electives', track: 'fmva', name: 'Cash & Launch', monogram: '↗',
+    accent: '#0f766e', glow: '#5eead4', dot: '#14b8a6', tintBg: 'rgba(20, 184, 166, 0.2)',
+    pattern: 'orbits', gradient: 'radial-gradient(circle at 74% 22%, #115e59 0%, #063b38 52%, #041d1c 100%)'
   }
 ];
 
@@ -179,7 +203,12 @@ export const UNITS = [
   { id: 'pe-m5', track: 'prompt', label: 'Level 2 · M5', title: 'Prompt Management & Context Engineering' },
   { id: 'pe-m6', track: 'prompt', label: 'Level 3 · M6', title: 'Tool Use & Agentic Systems' },
   { id: 'pe-m7', track: 'prompt', label: 'Level 3 · M7', title: 'Prompt Evaluation & Regression Testing' },
-  { id: 'pe-m8', track: 'prompt', label: 'Level 3 · M8', title: 'Security, Injection, Cost & Practice Projects' }
+  { id: 'pe-m8', track: 'prompt', label: 'Level 3 · M8', title: 'Security, Injection, Cost & Practice Projects' },
+  // Track 4
+  { id: 'fmva-m1', track: 'fmva', label: 'FMVA · M1', title: 'Strategy & Institutional Standards' },
+  { id: 'fmva-m2', track: 'fmva', label: 'FMVA · M2', title: 'Core Modeling Engine (~18.5h)' },
+  { id: 'fmva-m3', track: 'fmva', label: 'FMVA · M3', title: 'Scenarios & Executive Dashboard (~4.5h)' },
+  { id: 'fmva-m4', track: 'fmva', label: 'FMVA · M4', title: '2026 Electives, Unit Econ & Launch' }
 ];
 
-export const CARDS = [...BACKEND_CARDS, ...P2P_CARDS, ...PROMPT_CARDS].map(enrichCard);
+export const CARDS = [...BACKEND_CARDS, ...P2P_CARDS, ...PROMPT_CARDS, ...FMVA_CARDS].map(enrichCard);
