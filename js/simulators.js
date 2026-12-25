@@ -1,5 +1,5 @@
 // ============================================================
-// InstaStudy Interactive Card Simulators (9 labs across 5 tracks)
+// InstaStudy Interactive Card Simulators (13 labs across 6 tracks)
 // Pure vanilla JS, zero dependencies, instant live feedback.
 // ============================================================
 
@@ -15,7 +15,8 @@ export const CARD_SIMS = {
   'pe-5-3':   { simId: 'sim-prompt-cache', title: 'Try it: Prompt Caching Cost Calculator' },
   'life-2':   { simId: 'sim-prisoner',     title: 'Try it: Prisoner’s Dilemma (Repeated Game)' },
   'life-41':  { simId: 'sim-asymmetric',   title: 'Try it: Asymmetric Risk & EV Lab' },
-  'life-43':  { simId: 'sim-compound',     title: 'Try it: Compound Interest Curve' }
+  'life-43':  { simId: 'sim-compound',     title: 'Try it: Compound Interest Curve' },
+  'sql-18':   { simId: 'sim-sql-pipeline', title: 'Try it: Big-Company Date → Type → Identity Pipeline' }
 };
 
 export const SIM_PDF_SUMMARY = {
@@ -30,7 +31,8 @@ export const SIM_PDF_SUMMARY = {
   'sim-prompt-cache':'Interactive lab: estimate monthly savings from static-first prefix caching vs a line-1 cache-buster.',
   'sim-prisoner':    'Interactive lab: play repeated Prisoner’s Dilemma rounds against Tit-for-Tat or Always Defect.',
   'sim-asymmetric':  'Interactive lab: test downside loss, upside gain and win odds for EV & convex vs fragile payoff.',
-  'sim-compound':    'Interactive lab: vary monthly deposit, annual return % and years to see pure compounding growth.'
+  'sim-compound':    'Interactive lab: vary monthly deposit, annual return % and years to see pure compounding growth.',
+  'sim-sql-pipeline':'Interactive lab: toggle SARGable Date pruning, Type narrowing & Identity dedupe across 1B raw rows.'
 };
 
 const slider = (key, label, min, max, step, val, unit = '') => `
@@ -289,6 +291,27 @@ export function renderSimulatorMarkup(simId, cardId) {
         <div class="sim-status ok" data-out="note">Compounding beats your own deposits decisively over decades!</div>`;
       break;
 
+    case 'sim-sql-pipeline':
+      body = `
+        <div class="sim-kpis">
+          <div class="sim-kpi"><small>Rows Scanned</small><strong data-out="scan">80M</strong></div>
+          <div class="sim-kpi"><small>Join Input</small><strong data-out="join">12M</strong></div>
+          <div class="sim-kpi accent"><small>Output</small><strong data-out="integrity">DEDUPED ✓</strong></div>
+        </div>
+        <div class="sim-bars">
+          <div class="sim-bar-row"><span>Scan / 1B</span><div class="sim-bar-track"><div class="sim-bar-fill teal" data-bar="scan" style="width:8%"></div></div></div>
+          <div class="sim-bar-row"><span>Join load</span><div class="sim-bar-track"><div class="sim-bar-fill green" data-bar="join" style="width:2%"></div></div></div>
+        </div>
+        <div class="sim-controls">
+          <div class="sim-toggle-row" style="flex-direction:column; align-items:flex-start; gap:8px;">
+            <label><input type="checkbox" data-sim-check="sql-date" checked /> 1. SARGable Date Range (prunes 92% of 1B rows)</label>
+            <label><input type="checkbox" data-sim-check="sql-type" checked /> 2. Type Filter: paid/completed (drops 85% noise)</label>
+            <label><input type="checkbox" data-sim-check="sql-dedupe" checked /> 3. Canonical ID + ROW_NUMBER()=1 (removes 1.35× dupes)</label>
+          </div>
+        </div>
+        <div class="sim-status ok" data-out="note">80M scanned → 12.0M joined → 8.9M unique entities (99.1% cut, zero double-count!).</div>`;
+      break;
+
     default:
       body = '<p class="slide-body-text">Simulator unavailable.</p>';
   }
@@ -541,6 +564,35 @@ export function updateSimulator(el) {
       setBar('cmp', ((fv - inv) / Math.max(fv, 1)) * 100, 'green');
       setOut('note', gsh >= 60 ? `${gsh}% of your wealth came purely from compounding time!` : 'Give time (n) longer—the curve bends dramatically past Year 15.');
       setNoteClass(gsh >= 60 ? 'ok' : 'warn');
+      break;
+    }
+
+    case 'sim-sql-pipeline': {
+      const rawM = 1000;
+      const hasDate = getChk('sql-date');
+      const hasType = getChk('sql-type');
+      const hasDedupe = getChk('sql-dedupe');
+      const scanM = hasDate ? 80 : rawM;
+      const joinM = hasType ? scanM * 0.15 : scanM;
+      const finalM = hasDedupe ? joinM / 1.35 : joinM;
+      const fmtM = (m) => m >= 1000 ? `${(m / 1000).toFixed(1)}B` : m >= 10 ? `${Math.round(m)}M` : `${m.toFixed(1)}M`;
+      const cutPct = ((1 - finalM / rawM) * 100).toFixed(1);
+      setOut('scan', fmtM(scanM));
+      setOut('join', fmtM(joinM));
+      setOut('integrity', hasDedupe ? 'DEDUPED ✓' : 'DOUBLE-COUNT');
+      setBar('scan', (scanM / rawM) * 100, hasDate ? 'teal' : 'red');
+      setBar('join', (joinM / rawM) * 100, hasType && hasDate ? 'green' : hasType || hasDate ? 'amber' : 'red');
+      if (hasDate && hasType && hasDedupe) {
+        setOut('note', `${fmtM(scanM)} scanned → ${fmtM(joinM)} joined → ${fmtM(finalM)} unique (${cutPct}% cut, zero fan-out!).`);
+        setNoteClass('ok');
+      } else {
+        const issues = [];
+        if (!hasDate) issues.push('full 1B scan');
+        if (!hasType) issues.push('noisy join blowup');
+        if (!hasDedupe) issues.push('+35% duplicate inflation');
+        setOut('note', `Risk: ${issues.join(' + ')} (${fmtM(scanM)} scanned → ${fmtM(finalM)} rows out).`);
+        setNoteClass(!hasDedupe || !hasDate ? 'bad' : 'warn');
+      }
       break;
     }
   }
