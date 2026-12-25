@@ -282,8 +282,10 @@ function renderRightRail() {
   const pct = totalCount ? Math.round((masteredCount / totalCount) * 100) : 0;
   const beCards = CARDS.filter((c) => c.track === 'backend');
   const p2pCards = CARDS.filter((c) => c.track === 'p2p');
+  const peCards = CARDS.filter((c) => c.track === 'prompt');
   const beDone = beCards.filter((c) => state.mastered.includes(c.id)).length;
   const p2pDone = p2pCards.filter((c) => state.mastered.includes(c.id)).length;
+  const peDone = peCards.filter((c) => state.mastered.includes(c.id)).length;
   const visibleTopics = ui.track === 'all' ? TOPICS : TOPICS.filter((t) => t.track === ui.track);
   const upNext = CARDS.filter((c) => !state.mastered.includes(c.id) && (ui.track === 'all' || c.track === ui.track)).slice(0, 5);
 
@@ -291,7 +293,7 @@ function renderRightRail() {
     <div class="rail-card">
       <h2 class="rail-heading">Study Progress</h2>
       <div class="rail-big-stat">${masteredCount} / ${totalCount}</div>
-      <p class="rail-sub">${pct}% mastered · BE ${beDone}/${beCards.length} · P2P ${p2pDone}/${p2pCards.length}</p>
+      <p class="rail-sub">${pct}% mastered · BE ${beDone}/${beCards.length} · P2P ${p2pDone}/${p2pCards.length} · PE ${peDone}/${peCards.length}</p>
       <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
       <button type="button" class="rail-cta" data-action="launch-flow">
         <span>Open Flow Reader</span>
@@ -328,8 +330,8 @@ function renderRightRail() {
     </div>
 
     <div class="rail-footer">
-      <strong>Engineering &amp; AI Inference Syllabi</strong><br/>
-      Backend &amp; Systems (23 decks) + P2P AI Inference Engine (16 decks). Every card includes a downloadable PDF study sheet.
+      <strong>3 Complete Study Tracks (${CARDS.length} decks)</strong><br/>
+      Backend &amp; Systems (${beCards.length}) · P2P AI Inference (${p2pCards.length}) · Prompt Engineering (${peCards.length}). Every card includes a downloadable PDF study sheet.
     </div>`;
 }
 
@@ -389,7 +391,7 @@ function renderFeedView() {
       </div>
 
       <div class="mock-banner">
-        <span><strong>${escapeHtml(SYLLABUS_META.title)}:</strong> 39 visual decks with PDF export &amp; quizzes.</span>
+        <span><strong>${CARDS.length} visual decks</strong> across 3 tracks — SVG diagrams, illustrations, quizzes &amp; PDF export.</span>
         <button type="button" class="badge-inline" data-action="launch-flow">Try Flow ↗</button>
       </div>
 
