@@ -2,6 +2,7 @@
 // Reusable SVG icons, slide renderers, and card chrome
 // ============================================================
 import { renderCoverPattern, DIAGRAM_BUILDERS } from './diagrams.js';
+import { renderSimulatorMarkup } from './simulators.js';
 
 export const ICONS = {
   feed: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/></svg>`,
@@ -121,6 +122,12 @@ export function renderSlide(slide, index, total, card, topic, state) {
   const kickerColor = `color: ${accent};`;
 
   switch (slide.type) {
+    case 'sim':
+      inner = `
+        <h3 class="slide-heading" style="font-size:20px; margin-bottom:8px;">${escapeHtml(slide.title)}</h3>
+        ${renderSimulatorMarkup(slide.simId, card.id)}`;
+      break;
+
     case 'brief':
       inner = `
         <h3 class="slide-heading">${escapeHtml(slide.title)}</h3>
