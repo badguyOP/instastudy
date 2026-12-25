@@ -64,7 +64,7 @@ function enrichCard(card) {
 
 export const SYLLABUS_META = {
   title: 'InstaStudy — 8-Track Visual Learning Library',
-  subtitle: '244 visual carousel decks across 8 complete tracks with briefs, diagrams, illustrations, 13 interactive labs, quizzes & PDF export',
+  subtitle: '244 visual carousel decks across 8 complete tracks with briefs, diagrams, illustrations, 64 interactive labs, quizzes & PDF export',
   isMock: false
 };
 
