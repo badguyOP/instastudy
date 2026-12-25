@@ -8,6 +8,7 @@ import { BACKEND_CARDS } from './backend-cards.js';
 import { P2P_CARDS } from './p2p-cards.js';
 import { PROMPT_CARDS } from './prompt-cards.js';
 import { FMVA_CARDS } from './fmva-cards.js';
+import { SIZING_CARDS } from './sizing-cards.js';
 import { DEEP_BACKEND } from './deep-backend.js';
 import { DEEP_P2P } from './deep-p2p.js';
 import { DEEP_PROMPT } from './deep-prompt.js';
@@ -43,8 +44,8 @@ function enrichCard(card) {
 }
 
 export const SYLLABUS_META = {
-  title: 'Backend, P2P Inference, Prompt Eng. & FMVA Playbook',
-  subtitle: '76 visual carousel decks across 4 tracks with plain-English briefs, analogies, diagrams, illustrations, examples, quizzes & PDF export',
+  title: 'InstaStudy — 5-Track Engineering, AI, Finance & Sizing Library',
+  subtitle: '118 visual carousel decks across Backend (23), P2P AI (16), Prompt Eng (25), FMVA Playbook (12) & Sizing Lab (42)',
   isMock: false
 };
 
@@ -53,7 +54,8 @@ export const TRACKS = [
   { id: 'backend', label: 'Backend & Systems' },
   { id: 'p2p', label: 'P2P AI Inference' },
   { id: 'prompt', label: 'Prompt Engineering' },
-  { id: 'fmva', label: 'CFI FMVA Playbook' }
+  { id: 'fmva', label: 'CFI FMVA Playbook' },
+  { id: 'sizing', label: 'Sizing Lab' }
 ];
 
 export const TOPICS = [
@@ -178,6 +180,38 @@ export const TOPICS = [
     id: 'fmva-electives', track: 'fmva', name: 'Cash & Launch', monogram: '↗',
     accent: '#0f766e', glow: '#5eead4', dot: '#14b8a6', tintBg: 'rgba(20, 184, 166, 0.2)',
     pattern: 'orbits', gradient: 'radial-gradient(circle at 74% 22%, #115e59 0%, #063b38 52%, #041d1c 100%)'
+  },
+
+  // ---- Track 5: Sizing Lab (6 Levels · 42 Lessons) ----
+  {
+    id: 'sz-foundations', track: 'sizing', name: 'Sizing Foundations', monogram: 'F',
+    accent: '#4338ca', glow: '#a5b4fc', dot: '#818cf8', tintBg: 'rgba(129, 140, 248, 0.2)',
+    pattern: 'grid', gradient: 'radial-gradient(circle at 74% 22%, #3730a3 0%, #1e1b4b 52%, #0d0c26 100%)'
+  },
+  {
+    id: 'sz-guesstimates', track: 'sizing', name: 'Guesstimates', monogram: 'G',
+    accent: '#0f766e', glow: '#5eead4', dot: '#2dd4bf', tintBg: 'rgba(45, 212, 191, 0.2)',
+    pattern: 'waves', gradient: 'radial-gradient(circle at 30% 24%, #0f766e 0%, #063b38 52%, #041c1b 100%)'
+  },
+  {
+    id: 'sz-market', track: 'sizing', name: 'Market Sizing', monogram: 'M',
+    accent: '#0369a1', glow: '#7dd3fc', dot: '#38bdf8', tintBg: 'rgba(56, 189, 248, 0.2)',
+    pattern: 'orbits', gradient: 'radial-gradient(circle at 72% 24%, #075985 0%, #0c4a6e 50%, #042235 100%)'
+  },
+  {
+    id: 'sz-unitecon', track: 'sizing', name: 'Unit Economics', monogram: 'U',
+    accent: '#047857', glow: '#6ee7b7', dot: '#34d399', tintBg: 'rgba(52, 211, 153, 0.2)',
+    pattern: 'contours', gradient: 'radial-gradient(circle at 72% 24%, #065f46 0%, #022c22 52%, #021a14 100%)'
+  },
+  {
+    id: 'sz-advanced', track: 'sizing', name: 'Adv. & GTM', monogram: 'A',
+    accent: '#b45309', glow: '#fde68a', dot: '#fbbf24', tintBg: 'rgba(251, 191, 36, 0.2)',
+    pattern: 'dots', gradient: 'radial-gradient(circle at 72% 24%, #92400e 0%, #451a03 52%, #1d0c04 100%)'
+  },
+  {
+    id: 'sz-expert', track: 'sizing', name: 'Expert & Capstone', monogram: 'X',
+    accent: '#be123c', glow: '#fda4af', dot: '#fb7185', tintBg: 'rgba(251, 113, 133, 0.2)',
+    pattern: 'orbits', gradient: 'radial-gradient(circle at 74% 24%, #9f1239 0%, #4c0519 52%, #1f0610 100%)'
   }
 ];
 
@@ -208,7 +242,14 @@ export const UNITS = [
   { id: 'fmva-m1', track: 'fmva', label: 'FMVA · M1', title: 'Strategy & Institutional Standards' },
   { id: 'fmva-m2', track: 'fmva', label: 'FMVA · M2', title: 'Core Modeling Engine (~18.5h)' },
   { id: 'fmva-m3', track: 'fmva', label: 'FMVA · M3', title: 'Scenarios & Executive Dashboard (~4.5h)' },
-  { id: 'fmva-m4', track: 'fmva', label: 'FMVA · M4', title: '2026 Electives, Unit Econ & Launch' }
+  { id: 'fmva-m4', track: 'fmva', label: 'FMVA · M4', title: '2026 Electives, Unit Econ & Launch' },
+  // Track 5: Sizing Lab
+  { id: 'sz-l1', track: 'sizing', label: 'Sizing · Lv 1', title: 'Foundations (4 lessons · Gate 1: 8/10)' },
+  { id: 'sz-l2', track: 'sizing', label: 'Sizing · Lv 2', title: 'Guesstimates (6 lessons · Gate 2: 3 within 2×)' },
+  { id: 'sz-l3', track: 'sizing', label: 'Sizing · Lv 3', title: 'Market Sizing (7 lessons · Gate 3: 3 within 1.5×)' },
+  { id: 'sz-l4', track: 'sizing', label: 'Sizing · Lv 4', title: 'Unit Economics & Leafline Tea (11 lessons · Gate 4: 3%)' },
+  { id: 'sz-l5', track: 'sizing', label: 'Sizing · Lv 5', title: 'Advanced, GTM & Calibration (10 lessons · Gate 5: 16/20)' },
+  { id: 'sz-l6', track: 'sizing', label: 'Sizing · Lv 6', title: 'Expert, Critique & Capstone (4 lessons · Final Exam)' }
 ];
 
-export const CARDS = [...BACKEND_CARDS, ...P2P_CARDS, ...PROMPT_CARDS, ...FMVA_CARDS].map(enrichCard);
+export const CARDS = [...BACKEND_CARDS, ...P2P_CARDS, ...PROMPT_CARDS, ...FMVA_CARDS, ...SIZING_CARDS].map(enrichCard);
