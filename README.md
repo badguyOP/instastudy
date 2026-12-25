@@ -1,6 +1,6 @@
 # InstaStudy — 8-Track Visual Study Deck App
 
-An InstaXiv-style carousel study platform covering **8 complete tracks** (**244 visual study decks**), **246 annotated inline SVG diagrams**, **11 custom editorial illustrations**, **13 interactive card simulators**, and built-in **PDF study sheet export**:
+An InstaXiv-style carousel study platform covering **8 complete tracks** (**244 visual study decks**), **246 annotated inline SVG diagrams**, **11 custom editorial illustrations**, **64 interactive card simulators**, and built-in **PDF study sheet export**:
 
 1. **Backend & Systems Concepts for Prompt Engineers** (`23 decks` · 6 Modules)
 2. **P2P AI Inference Engine (From Scratch)** (`16 decks` · 5 Phases + M1→M4 RTX 5060 Roadmap)
