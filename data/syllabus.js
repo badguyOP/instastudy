@@ -1,173 +1,152 @@
 // ============================================================
-// Master Syllabus Index — Engineering & AI Inference Syllabi
+// Master Syllabus Index — Engineering, AI Inference & Prompting
 // Track 1: Backend & Systems for Prompt Engineers (6 Modules, 23 Cards)
 // Track 2: P2P AI Inference Engine From Scratch (5 Phases, 16 Cards)
+// Track 3: Prompt Engineering — Beginner to Advanced (8 Modules, 25 Cards)
 // ============================================================
 import { BACKEND_CARDS } from './backend-cards.js';
 import { P2P_CARDS } from './p2p-cards.js';
+import { PROMPT_CARDS } from './prompt-cards.js';
 
 export const SYLLABUS_META = {
-  title: 'Engineering & AI Inference Syllabi',
-  subtitle: '39 visual carousel decks across Backend Systems (prompt-engineering focus) & P2P AI Inference (RTX 5060 8GB local build path)',
+  title: 'Backend, P2P Inference & Prompt Eng. Syllabi',
+  subtitle: '64 visual carousel decks across Backend Systems (23), P2P AI Inference (16), and Prompt Engineering (25) with diagrams, illustrations, quizzes & PDF export',
   isMock: false
 };
 
 export const TRACKS = [
   { id: 'all', label: 'All Tracks' },
   { id: 'backend', label: 'Backend & Systems' },
-  { id: 'p2p', label: 'P2P AI Inference' }
+  { id: 'p2p', label: 'P2P AI Inference' },
+  { id: 'prompt', label: 'Prompt Engineering' }
 ];
 
 export const TOPICS = [
   // ---- Syllabus 1: Backend & Systems ----
   {
-    id: 'be-boundaries',
-    track: 'backend',
-    name: 'Boundaries & HTTP',
-    monogram: 'B',
-    accent: '#4338ca',
-    glow: '#a5b4fc',
-    dot: '#6366f1',
-    tintBg: 'rgba(99, 102, 241, 0.2)',
-    pattern: 'grid',
-    gradient: 'radial-gradient(circle at 74% 24%, #3730a3 0%, #1e1b4b 50%, #0f0d29 100%)'
+    id: 'be-boundaries', track: 'backend', name: 'Boundaries & HTTP', monogram: 'B',
+    accent: '#4338ca', glow: '#a5b4fc', dot: '#6366f1', tintBg: 'rgba(99, 102, 241, 0.2)',
+    pattern: 'grid', gradient: 'radial-gradient(circle at 74% 24%, #3730a3 0%, #1e1b4b 50%, #0f0d29 100%)'
   },
   {
-    id: 'be-auth',
-    track: 'backend',
-    name: 'Auth & Security',
-    monogram: 'S',
-    accent: '#6d28d9',
-    glow: '#c084fc',
-    dot: '#a855f7',
-    tintBg: 'rgba(168, 85, 247, 0.2)',
-    pattern: 'orbits',
-    gradient: 'radial-gradient(circle at 75% 24%, #581c87 0%, #2e1065 48%, #14072b 100%)'
+    id: 'be-auth', track: 'backend', name: 'Auth & Security', monogram: 'S',
+    accent: '#6d28d9', glow: '#c084fc', dot: '#a855f7', tintBg: 'rgba(168, 85, 247, 0.2)',
+    pattern: 'orbits', gradient: 'radial-gradient(circle at 75% 24%, #581c87 0%, #2e1065 48%, #14072b 100%)'
   },
   {
-    id: 'be-db',
-    track: 'backend',
-    name: 'Databases & State',
-    monogram: 'D',
-    accent: '#0f766e',
-    glow: '#5eead4',
-    dot: '#14b8a6',
-    tintBg: 'rgba(20, 184, 166, 0.2)',
-    pattern: 'waves',
-    gradient: 'radial-gradient(circle at 30% 22%, #115e59 0%, #063b38 50%, #041c1b 100%)'
+    id: 'be-db', track: 'backend', name: 'Databases & State', monogram: 'D',
+    accent: '#0f766e', glow: '#5eead4', dot: '#14b8a6', tintBg: 'rgba(20, 184, 166, 0.2)',
+    pattern: 'waves', gradient: 'radial-gradient(circle at 30% 22%, #115e59 0%, #063b38 50%, #041c1b 100%)'
   },
   {
-    id: 'be-async',
-    track: 'backend',
-    name: 'Async & Failures',
-    monogram: 'Q',
-    accent: '#b45309',
-    glow: '#fbbf24',
-    dot: '#f59e0b',
-    tintBg: 'rgba(245, 158, 11, 0.2)',
-    pattern: 'contours',
-    gradient: 'radial-gradient(circle at 72% 24%, #92400e 0%, #451a03 52%, #1e0c04 100%)'
+    id: 'be-async', track: 'backend', name: 'Async & Failures', monogram: 'Q',
+    accent: '#b45309', glow: '#fbbf24', dot: '#f59e0b', tintBg: 'rgba(245, 158, 11, 0.2)',
+    pattern: 'contours', gradient: 'radial-gradient(circle at 72% 24%, #92400e 0%, #451a03 52%, #1e0c04 100%)'
   },
   {
-    id: 'be-dsa',
-    track: 'backend',
-    name: 'Applied DSA',
-    monogram: 'O',
-    accent: '#be123c',
-    glow: '#fda4af',
-    dot: '#f43f5e',
-    tintBg: 'rgba(244, 63, 94, 0.2)',
-    pattern: 'dots',
-    gradient: 'radial-gradient(circle at 72% 22%, #9f1239 0%, #4c0519 52%, #200610 100%)'
+    id: 'be-dsa', track: 'backend', name: 'Applied DSA', monogram: 'O',
+    accent: '#be123c', glow: '#fda4af', dot: '#f43f5e', tintBg: 'rgba(244, 63, 94, 0.2)',
+    pattern: 'dots', gradient: 'radial-gradient(circle at 72% 22%, #9f1239 0%, #4c0519 52%, #200610 100%)'
   },
   {
-    id: 'be-evals',
-    track: 'backend',
-    name: 'Testing & Evals',
-    monogram: 'E',
-    accent: '#047857',
-    glow: '#6ee7b7',
-    dot: '#10b981',
-    tintBg: 'rgba(16, 185, 129, 0.2)',
-    pattern: 'grid',
-    gradient: 'radial-gradient(circle at 70% 24%, #065f46 0%, #064e3b 50%, #02241c 100%)'
+    id: 'be-evals', track: 'backend', name: 'Testing & Evals', monogram: 'E',
+    accent: '#047857', glow: '#6ee7b7', dot: '#10b981', tintBg: 'rgba(16, 185, 129, 0.2)',
+    pattern: 'grid', gradient: 'radial-gradient(circle at 70% 24%, #065f46 0%, #064e3b 50%, #02241c 100%)'
   },
 
   // ---- Syllabus 2: P2P AI Inference ----
   {
-    id: 'p2p-exec',
-    track: 'p2p',
-    name: 'LLM Execution',
-    monogram: 'T',
-    accent: '#7c3aed',
-    glow: '#d8b4fe',
-    dot: '#8b5cf6',
-    tintBg: 'rgba(139, 92, 246, 0.22)',
-    pattern: 'orbits',
-    gradient: 'radial-gradient(circle at 75% 24%, #6d28d9 0%, #3b0764 50%, #190529 100%)'
+    id: 'p2p-exec', track: 'p2p', name: 'LLM Execution', monogram: 'T',
+    accent: '#7c3aed', glow: '#d8b4fe', dot: '#8b5cf6', tintBg: 'rgba(139, 92, 246, 0.22)',
+    pattern: 'orbits', gradient: 'radial-gradient(circle at 75% 24%, #6d28d9 0%, #3b0764 50%, #190529 100%)'
   },
   {
-    id: 'p2p-systems',
-    track: 'p2p',
-    name: 'Hardware & Rust',
-    monogram: 'M',
-    accent: '#0369a1',
-    glow: '#7dd3fc',
-    dot: '#0ea5e9',
-    tintBg: 'rgba(14, 165, 233, 0.2)',
-    pattern: 'grid',
-    gradient: 'radial-gradient(circle at 70% 22%, #075985 0%, #0c4a6e 48%, #042235 100%)'
+    id: 'p2p-systems', track: 'p2p', name: 'Hardware & Rust', monogram: 'M',
+    accent: '#0369a1', glow: '#7dd3fc', dot: '#0ea5e9', tintBg: 'rgba(14, 165, 233, 0.2)',
+    pattern: 'grid', gradient: 'radial-gradient(circle at 70% 22%, #075985 0%, #0c4a6e 48%, #042235 100%)'
   },
   {
-    id: 'p2p-dist',
-    track: 'p2p',
-    name: 'Distributed Split',
-    monogram: 'P',
-    accent: '#0f766e',
-    glow: '#5eead4',
-    dot: '#2dd4bf',
-    tintBg: 'rgba(45, 212, 191, 0.2)',
-    pattern: 'waves',
-    gradient: 'radial-gradient(circle at 32% 24%, #0f766e 0%, #134e4a 52%, #042422 100%)'
+    id: 'p2p-dist', track: 'p2p', name: 'Distributed Split', monogram: 'P',
+    accent: '#0f766e', glow: '#5eead4', dot: '#2dd4bf', tintBg: 'rgba(45, 212, 191, 0.2)',
+    pattern: 'waves', gradient: 'radial-gradient(circle at 32% 24%, #0f766e 0%, #134e4a 52%, #042422 100%)'
   },
   {
-    id: 'p2p-net',
-    track: 'p2p',
-    name: 'P2P & Fault Tol.',
-    monogram: 'N',
-    accent: '#c2410c',
-    glow: '#fdba74',
-    dot: '#f97316',
-    tintBg: 'rgba(249, 115, 22, 0.2)',
-    pattern: 'contours',
-    gradient: 'radial-gradient(circle at 72% 24%, #9a3412 0%, #431407 52%, #1d0903 100%)'
+    id: 'p2p-net', track: 'p2p', name: 'P2P & Fault Tol.', monogram: 'N',
+    accent: '#c2410c', glow: '#fdba74', dot: '#f97316', tintBg: 'rgba(249, 115, 22, 0.2)',
+    pattern: 'contours', gradient: 'radial-gradient(circle at 72% 24%, #9a3412 0%, #431407 52%, #1d0903 100%)'
   },
   {
-    id: 'p2p-verify',
-    track: 'p2p',
-    name: 'Trust & Verify',
-    monogram: 'V',
-    accent: '#9f1239',
-    glow: '#fda4af',
-    dot: '#fb7185',
-    tintBg: 'rgba(251, 113, 133, 0.2)',
-    pattern: 'dots',
-    gradient: 'radial-gradient(circle at 74% 24%, #881337 0%, #4c0519 52%, #1e050d 100%)'
+    id: 'p2p-verify', track: 'p2p', name: 'Trust & Verify', monogram: 'V',
+    accent: '#9f1239', glow: '#fda4af', dot: '#fb7185', tintBg: 'rgba(251, 113, 133, 0.2)',
+    pattern: 'dots', gradient: 'radial-gradient(circle at 74% 24%, #881337 0%, #4c0519 52%, #1e050d 100%)'
+  },
+
+  // ---- Syllabus 3: Prompt Engineering (2026 Edition) ----
+  {
+    id: 'pe-foundations', track: 'prompt', name: 'Prompt Basics', monogram: '1',
+    accent: '#be123c', glow: '#fda4af', dot: '#f43f5e', tintBg: 'rgba(244, 63, 94, 0.2)',
+    pattern: 'waves', gradient: 'radial-gradient(circle at 72% 24%, #9f1239 0%, #4c0519 52%, #1f0610 100%)'
+  },
+  {
+    id: 'pe-techniques', track: 'prompt', name: 'Core Techniques', monogram: '2',
+    accent: '#c2410c', glow: '#fdba74', dot: '#fb923c', tintBg: 'rgba(251, 146, 60, 0.2)',
+    pattern: 'dots', gradient: 'radial-gradient(circle at 74% 22%, #9a3412 0%, #431407 52%, #1c0903 100%)'
+  },
+  {
+    id: 'pe-reasoning', track: 'prompt', name: 'Reasoning & Chains', monogram: '3',
+    accent: '#6d28d9', glow: '#d8b4fe', dot: '#a855f7', tintBg: 'rgba(168, 85, 247, 0.22)',
+    pattern: 'orbits', gradient: 'radial-gradient(circle at 74% 24%, #5b21b6 0%, #2e1065 50%, #14072b 100%)'
+  },
+  {
+    id: 'pe-structured', track: 'prompt', name: 'Structured & Multi', monogram: '4',
+    accent: '#0369a1', glow: '#7dd3fc', dot: '#38bdf8', tintBg: 'rgba(56, 189, 248, 0.2)',
+    pattern: 'grid', gradient: 'radial-gradient(circle at 70% 24%, #075985 0%, #0c4a6e 50%, #042235 100%)'
+  },
+  {
+    id: 'pe-context', track: 'prompt', name: 'Context & Caching', monogram: '5',
+    accent: '#0f766e', glow: '#5eead4', dot: '#2dd4bf', tintBg: 'rgba(45, 212, 191, 0.2)',
+    pattern: 'contours', gradient: 'radial-gradient(circle at 30% 24%, #115e59 0%, #063b38 52%, #041c1b 100%)'
+  },
+  {
+    id: 'pe-agentic', track: 'prompt', name: 'Tools & Agents', monogram: '6',
+    accent: '#4338ca', glow: '#a5b4fc', dot: '#818cf8', tintBg: 'rgba(129, 140, 248, 0.2)',
+    pattern: 'orbits', gradient: 'radial-gradient(circle at 72% 24%, #3730a3 0%, #1e1b4b 50%, #0d0c24 100%)'
+  },
+  {
+    id: 'pe-evals', track: 'prompt', name: 'Prompt Evals', monogram: '7',
+    accent: '#047857', glow: '#6ee7b7', dot: '#34d399', tintBg: 'rgba(52, 211, 153, 0.2)',
+    pattern: 'grid', gradient: 'radial-gradient(circle at 72% 22%, #065f46 0%, #064e3b 52%, #02241c 100%)'
+  },
+  {
+    id: 'pe-security', track: 'prompt', name: 'Security & Cost', monogram: '8',
+    accent: '#b45309', glow: '#fde68a', dot: '#facc15', tintBg: 'rgba(250, 204, 21, 0.2)',
+    pattern: 'dots', gradient: 'radial-gradient(circle at 72% 24%, #92400e 0%, #451a03 52%, #1d0c04 100%)'
   }
 ];
 
 export const UNITS = [
+  // Track 1
   { id: 'be-m1', track: 'backend', label: 'Module 1', title: 'Boundaries, Networking & Contracts' },
   { id: 'be-m2', track: 'backend', label: 'Module 2', title: 'Authentication, Authorization & Abuse Protection' },
   { id: 'be-m3', track: 'backend', label: 'Module 3', title: 'Databases, State & Migrations' },
   { id: 'be-m4', track: 'backend', label: 'Module 4', title: 'Async Execution, Time & Failure Handling' },
   { id: 'be-m5', track: 'backend', label: 'Module 5', title: 'Applied DSA — Prompt-Engineer Edition' },
   { id: 'be-m6', track: 'backend', label: 'Module 6', title: 'Testing, Structured Outputs & AI Evals' },
+  // Track 2
   { id: 'p2p-p1', track: 'p2p', label: 'Phase 1', title: 'Single-Node LLM Execution Foundations' },
   { id: 'p2p-p2', track: 'p2p', label: 'Phase 2', title: 'Systems Programming & Hardware Reality' },
   { id: 'p2p-p3', track: 'p2p', label: 'Phase 3', title: 'Model Partitioning & Distributed Inference' },
   { id: 'p2p-p4', track: 'p2p', label: 'Phase 4', title: 'P2P Networking & Fault Tolerance' },
-  { id: 'p2p-p5', track: 'p2p', label: 'Phase 5', title: 'Verification, Security, Incentives & Milestones' }
+  { id: 'p2p-p5', track: 'p2p', label: 'Phase 5', title: 'Verification, Security, Incentives & Milestones' },
+  // Track 3
+  { id: 'pe-m1', track: 'prompt', label: 'Level 1 · M1', title: 'How LLMs Read Prompts' },
+  { id: 'pe-m2', track: 'prompt', label: 'Level 1 · M2', title: 'Core Prompting Techniques' },
+  { id: 'pe-m3', track: 'prompt', label: 'Level 2 · M3', title: 'Reasoning & Task Decomposition' },
+  { id: 'pe-m4', track: 'prompt', label: 'Level 2 · M4', title: 'System Prompts & Structured Outputs' },
+  { id: 'pe-m5', track: 'prompt', label: 'Level 2 · M5', title: 'Prompt Management & Context Engineering' },
+  { id: 'pe-m6', track: 'prompt', label: 'Level 3 · M6', title: 'Tool Use & Agentic Systems' },
+  { id: 'pe-m7', track: 'prompt', label: 'Level 3 · M7', title: 'Prompt Evaluation & Regression Testing' },
+  { id: 'pe-m8', track: 'prompt', label: 'Level 3 · M8', title: 'Security, Injection, Cost & Practice Projects' }
 ];
 
-export const CARDS = [...BACKEND_CARDS, ...P2P_CARDS];
+export const CARDS = [...BACKEND_CARDS, ...P2P_CARDS, ...PROMPT_CARDS];
