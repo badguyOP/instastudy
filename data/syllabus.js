@@ -9,6 +9,7 @@ import { P2P_CARDS } from './p2p-cards.js';
 import { PROMPT_CARDS } from './prompt-cards.js';
 import { FMVA_CARDS } from './fmva-cards.js';
 import { SIZING_CARDS } from './sizing-cards.js';
+import { LIFE_CARDS } from './life-cards.js';
 import { DEEP_BACKEND } from './deep-backend.js';
 import { DEEP_P2P } from './deep-p2p.js';
 import { DEEP_PROMPT } from './deep-prompt.js';
@@ -60,8 +61,8 @@ function enrichCard(card) {
 }
 
 export const SYLLABUS_META = {
-  title: 'InstaStudy — 5-Track Engineering, AI, Finance & Sizing Library',
-  subtitle: '118 visual carousel decks across Backend (23), P2P AI (16), Prompt Eng (25), FMVA Playbook (12) & Sizing Lab (42)',
+  title: 'InstaStudy — 6-Track Engineering, AI, Finance, Sizing & Life Library',
+  subtitle: '190 visual carousel decks across 6 complete tracks with briefs, diagrams, illustrations, 12 interactive labs, quizzes & PDF export',
   isMock: false
 };
 
@@ -71,7 +72,8 @@ export const TRACKS = [
   { id: 'p2p', label: 'P2P AI Inference' },
   { id: 'prompt', label: 'Prompt Engineering' },
   { id: 'fmva', label: 'CFI FMVA Playbook' },
-  { id: 'sizing', label: 'Sizing Lab' }
+  { id: 'sizing', label: 'Sizing Lab' },
+  { id: 'life', label: 'Life & Mental Models' }
 ];
 
 export const TOPICS = [
@@ -228,6 +230,43 @@ export const TOPICS = [
     id: 'sz-expert', track: 'sizing', name: 'Expert & Capstone', monogram: 'X',
     accent: '#be123c', glow: '#fda4af', dot: '#fb7185', tintBg: 'rgba(251, 113, 133, 0.2)',
     pattern: 'orbits', gradient: 'radial-gradient(circle at 74% 24%, #9f1239 0%, #4c0519 52%, #1f0610 100%)'
+  },
+
+  // ---- Track 6: Things Worth Learning in Life (72 Decks) ----
+  {
+    id: 'life-thinking', track: 'life', name: 'Thinking & Decisions', monogram: 'Φ',
+    accent: '#4338ca', glow: '#a5b4fc', dot: '#818cf8', tintBg: 'rgba(129, 140, 248, 0.2)',
+    pattern: 'orbits', gradient: 'radial-gradient(circle at 74% 22%, #3730a3 0%, #1e1b4b 52%, #0d0c26 100%)'
+  },
+  {
+    id: 'life-humans', track: 'life', name: 'Humans & Mind', monogram: 'Ψ',
+    accent: '#be123c', glow: '#fda4af', dot: '#fb7185', tintBg: 'rgba(251, 113, 133, 0.2)',
+    pattern: 'waves', gradient: 'radial-gradient(circle at 30% 24%, #9f1239 0%, #4c0519 52%, #1e050d 100%)'
+  },
+  {
+    id: 'life-science', track: 'life', name: 'Math & Science', monogram: '∑',
+    accent: '#0369a1', glow: '#7dd3fc', dot: '#38bdf8', tintBg: 'rgba(56, 189, 248, 0.2)',
+    pattern: 'grid', gradient: 'radial-gradient(circle at 72% 24%, #075985 0%, #0c4a6e 50%, #042235 100%)'
+  },
+  {
+    id: 'life-wealth', track: 'life', name: 'Money & Risk', monogram: '∞',
+    accent: '#047857', glow: '#6ee7b7', dot: '#34d399', tintBg: 'rgba(52, 211, 153, 0.2)',
+    pattern: 'contours', gradient: 'radial-gradient(circle at 72% 24%, #065f46 0%, #022c22 52%, #021a14 100%)'
+  },
+  {
+    id: 'life-history', track: 'life', name: 'History & Power', monogram: 'Ω',
+    accent: '#b45309', glow: '#fde68a', dot: '#fbbf24', tintBg: 'rgba(251, 191, 36, 0.2)',
+    pattern: 'dots', gradient: 'radial-gradient(circle at 72% 24%, #92400e 0%, #451a03 52%, #1d0c04 100%)'
+  },
+  {
+    id: 'life-philosophy', track: 'life', name: 'Philosophy & Lang', monogram: 'λ',
+    accent: '#6d28d9', glow: '#d8b4fe', dot: '#a855f7', tintBg: 'rgba(168, 85, 247, 0.22)',
+    pattern: 'orbits', gradient: 'radial-gradient(circle at 75% 24%, #5b21b6 0%, #2e1065 50%, #14072b 100%)'
+  },
+  {
+    id: 'life-character', track: 'life', name: 'Learning & Character', monogram: '★',
+    accent: '#0f766e', glow: '#5eead4', dot: '#2dd4bf', tintBg: 'rgba(45, 212, 191, 0.2)',
+    pattern: 'waves', gradient: 'radial-gradient(circle at 32% 24%, #0f766e 0%, #134e4a 52%, #042422 100%)'
   }
 ];
 
@@ -265,7 +304,15 @@ export const UNITS = [
   { id: 'sz-l3', track: 'sizing', label: 'Sizing · Lv 3', title: 'Market Sizing (7 lessons · Gate 3: 3 within 1.5×)' },
   { id: 'sz-l4', track: 'sizing', label: 'Sizing · Lv 4', title: 'Unit Economics & Leafline Tea (11 lessons · Gate 4: 3%)' },
   { id: 'sz-l5', track: 'sizing', label: 'Sizing · Lv 5', title: 'Advanced, GTM & Calibration (10 lessons · Gate 5: 16/20)' },
-  { id: 'sz-l6', track: 'sizing', label: 'Sizing · Lv 6', title: 'Expert, Critique & Capstone (4 lessons · Final Exam)' }
+  { id: 'sz-l6', track: 'sizing', label: 'Sizing · Lv 6', title: 'Expert, Critique & Capstone (4 lessons · Final Exam)' },
+  // Track 6: Things Worth Learning in Life
+  { id: 'life-m1', track: 'life', label: 'Life · M1', title: 'Thinking & Decision Toolkit (13 decks)' },
+  { id: 'life-m2', track: 'life', label: 'Life · M2', title: 'Humans, Behavior & Mind (11 decks)' },
+  { id: 'life-m3', track: 'life', label: 'Life · M3', title: 'Math, Science & Computation (12 decks)' },
+  { id: 'life-m4', track: 'life', label: 'Life · M4', title: 'Money, Risk & Long-Term Wealth (7 decks)' },
+  { id: 'life-m5', track: 'life', label: 'Life · M5', title: 'History, Power & Society (11 decks)' },
+  { id: 'life-m6', track: 'life', label: 'Life · M6', title: 'Philosophy, Meaning & Language (9 decks)' },
+  { id: 'life-m7', track: 'life', label: 'Life · M7', title: 'Meta-Learning & Character (9 decks)' }
 ];
 
-export const CARDS = [...BACKEND_CARDS, ...P2P_CARDS, ...PROMPT_CARDS, ...FMVA_CARDS, ...SIZING_CARDS].map(enrichCard);
+export const CARDS = [...BACKEND_CARDS, ...P2P_CARDS, ...PROMPT_CARDS, ...FMVA_CARDS, ...SIZING_CARDS, ...LIFE_CARDS].map(enrichCard);
