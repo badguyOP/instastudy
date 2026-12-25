@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>InstaStudy — Visual Syllabus Carousels</title>
+  <meta name="description" content="Swipeable InstaXiv-style editorial study decks generated from your syllabus: visuals, diagrams, equations, worked examples, and quick self-checks." />
+  <meta name="theme-color" content="#0a0a0c" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231e3a8a'/%3E%3Cstop offset='1' stop-color='%234c1d95'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-style='italic' fill='white' text-anchor='middle'%3E%CF%83%3C/text%3E%3C/svg%3E" />
+
+  <!-- Editorial 4-font stack matching InstaXiv -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for crisp equation rendering (graceful fallback if offline) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Mobile sticky header -->
+    <header class="mobile-header" aria-label="Mobile header">
+      <div class="mobile-header-left">
+        <a href="#/feed" class="brand-badge-link" aria-label="InstaStudy Home">
+          <span class="brand-square">σ</span>
+        </a>
+        <button class="pill-cta-top" id="mobile-progress-pill" type="button">
+          <span class="pill-star">★</span>
+          <span id="mobile-progress-text">0 / 4 mastered</span>
+        </button>
+      </div>
+      <div class="mobile-header-right">
+        <button class="icon-btn" id="mobile-theme-btn" type="button" aria-label="Toggle theme"></button>
+        <a class="icon-btn" href="#/explore" aria-label="Search and explore" id="mobile-search-btn"></a>
+      </div>
+    </header>
+
+    <!-- Left Sidebar (Desktop 240px, Tablet 72px icon rail) -->
+    <aside class="sidebar-left" aria-label="Primary navigation">
+      <a href="#/feed" class="brand-lockup">
+        <span class="brand-square">σ</span>
+        <span class="brand-wordmark">InstaStudy</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main">
+        <a href="#/feed" class="nav-item" data-nav="feed">
+          <span class="nav-icon" data-icon="feed"></span>
+          <span class="nav-label">Feed</span>
+        </a>
+        <a href="#/explore" class="nav-item" data-nav="explore">
+          <span class="nav-icon" data-icon="explore"></span>
+          <span class="nav-label">Explore</span>
+        </a>
+        <a href="#/flow" class="nav-item" data-nav="flow">
+          <span class="nav-icon" data-icon="flow"></span>
+          <span class="nav-label">Flow</span>
+        </a>
+        <a href="#/library" class="nav-item" data-nav="library">
+          <span class="nav-icon" data-icon="library"></span>
+          <span class="nav-label">Library</span>
+        </a>
+        <a href="#/settings" class="nav-item" data-nav="settings">
+          <span class="nav-icon" data-icon="settings"></span>
+          <span class="nav-label">Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-utilities">
+        <button class="utility-btn" id="btn-shortcuts" type="button">
+          <span class="nav-icon" data-icon="keyboard"></span>
+          <span class="nav-label">Keyboard shortcuts</span>
+          <kbd class="utility-kbd">?</kbd>
+        </button>
+        <button class="utility-btn" id="btn-theme-toggle" type="button">
+          <span class="nav-icon" data-icon="theme"></span>
+          <span class="nav-label" id="theme-toggle-label">Switch to light mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Center Main View Container -->
+    <main id="main-content" class="main-content" tabindex="-1"></main>
+
+    <!-- Right Discovery Sidebar (Desktop >= 1180px) -->
+    <aside class="sidebar-right" id="sidebar-right" aria-label="Study overview"></aside>
+
+    <!-- Mobile Fixed Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+      <a href="#/feed" class="bottom-nav-item" data-nav="feed">
+        <span class="nav-icon" data-icon="feed"></span>
+        <span>Feed</span>
+      </a>
+      <a href="#/explore" class="bottom-nav-item" data-nav="explore">
+        <span class="nav-icon" data-icon="explore"></span>
+        <span>Explore</span>
+      </a>
+      <a href="#/flow" class="bottom-nav-item" data-nav="flow">
+        <span class="nav-icon" data-icon="flow"></span>
+        <span>Flow</span>
+      </a>
+      <a href="#/library" class="bottom-nav-item" data-nav="library">
+        <span class="nav-icon" data-icon="library"></span>
+        <span>Library</span>
+      </a>
+      <a href="#/settings" class="bottom-nav-item" data-nav="settings">
+        <span class="nav-icon" data-icon="settings"></span>
+        <span>Settings</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Flow Full-Viewport Overlay Container -->
+  <div id="flow-root" class="flow-overlay hidden" aria-hidden="true"></div>
+
+  <!-- Modal / Drawer Layer -->
+  <div id="modal-root" class="modal-root hidden" aria-hidden="true"></div>
+
+  <!-- Lightbox Zoom Layer -->
+  <div id="lightbox-root" class="lightbox-root hidden" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
