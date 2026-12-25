@@ -7,6 +7,39 @@
 import { BACKEND_CARDS } from './backend-cards.js';
 import { P2P_CARDS } from './p2p-cards.js';
 import { PROMPT_CARDS } from './prompt-cards.js';
+import { DEEP_BACKEND } from './deep-backend.js';
+import { DEEP_P2P } from './deep-p2p.js';
+import { DEEP_PROMPT } from './deep-prompt.js';
+
+const DEEP_NOTES = { ...DEEP_BACKEND, ...DEEP_P2P, ...DEEP_PROMPT };
+
+function enrichCard(card) {
+  const extra = DEEP_NOTES[card.id];
+  if (!extra) return card;
+  const slides = [...card.slides];
+
+  // Insert plain-English brief right after cover (index 1)
+  if (extra.brief && !slides.some((s) => s.type === 'brief')) {
+    const briefSlide = {
+      ...extra.brief,
+      terms: extra.brief.terms || card.keyTerms || []
+    };
+    slides.splice(1, 0, briefSlide);
+  }
+
+  // Insert real-world worked example before pitfalls / quiz / takeaways if card doesn't already have one
+  if (extra.example && !slides.some((s) => s.type === 'example')) {
+    const insertAt = slides.findIndex((s) => s.type === 'pitfalls' || s.type === 'quiz' || s.type === 'takeaways');
+    if (insertAt >= 0) slides.splice(insertAt, 0, extra.example);
+    else slides.push(extra.example);
+  }
+
+  return {
+    ...card,
+    readTimeMin: Math.max(card.readTimeMin || 3, Math.ceil(slides.length / 2.2)),
+    slides
+  };
+}
 
 export const SYLLABUS_META = {
   title: 'Backend, P2P Inference & Prompt Eng. Syllabi',
@@ -149,4 +182,4 @@ export const UNITS = [
   { id: 'pe-m8', track: 'prompt', label: 'Level 3 · M8', title: 'Security, Injection, Cost & Practice Projects' }
 ];
 
-export const CARDS = [...BACKEND_CARDS, ...P2P_CARDS, ...PROMPT_CARDS];
+export const CARDS = [...BACKEND_CARDS, ...P2P_CARDS, ...PROMPT_CARDS].map(enrichCard);
