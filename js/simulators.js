@@ -12,7 +12,10 @@ export const CARD_SIMS = {
   'p2p-1-3':  { simId: 'sim-kv-vram',      title: 'Try it: RTX 5060 (8 GB) VRAM & KV Budget' },
   'p2p-3-1':  { simId: 'sim-pp-vs-tp',     title: 'Try it: Pipeline vs. Tensor Hop Latency' },
   'be-2-3':   { simId: 'sim-rate-limit',   title: 'Try it: Rate Limiter Burst Simulator' },
-  'pe-5-3':   { simId: 'sim-prompt-cache', title: 'Try it: Prompt Caching Cost Calculator' }
+  'pe-5-3':   { simId: 'sim-prompt-cache', title: 'Try it: Prompt Caching Cost Calculator' },
+  'life-2':   { simId: 'sim-prisoner',     title: 'Try it: Prisoner’s Dilemma (Repeated Game)' },
+  'life-41':  { simId: 'sim-asymmetric',   title: 'Try it: Asymmetric Risk & EV Lab' },
+  'life-43':  { simId: 'sim-compound',     title: 'Try it: Compound Interest Curve' }
 };
 
 export const SIM_PDF_SUMMARY = {
@@ -24,7 +27,10 @@ export const SIM_PDF_SUMMARY = {
   'sim-kv-vram':     'Interactive lab: size weights + KV cache against RTX 5060 8 GB VRAM across quant, GQA, context S, batch B.',
   'sim-pp-vs-tp':    'Interactive lab: compare Tensor (2 All-Reduce/layer) vs Pipeline (1 hop/stage) ms/token across RTT ping.',
   'sim-rate-limit':  'Interactive lab: burst requests across 1 vs 4 servers comparing In-Memory RAM vs Shared Redis (429s).',
-  'sim-prompt-cache':'Interactive lab: estimate monthly savings from static-first prefix caching vs a line-1 cache-buster.'
+  'sim-prompt-cache':'Interactive lab: estimate monthly savings from static-first prefix caching vs a line-1 cache-buster.',
+  'sim-prisoner':    'Interactive lab: play repeated Prisoner’s Dilemma rounds against Tit-for-Tat or Always Defect.',
+  'sim-asymmetric':  'Interactive lab: test downside loss, upside gain and win odds for EV & convex vs fragile payoff.',
+  'sim-compound':    'Interactive lab: vary monthly deposit, annual return % and years to see pure compounding growth.'
 };
 
 const slider = (key, label, min, max, step, val, unit = '') => `
@@ -222,6 +228,65 @@ export function renderSimulatorMarkup(simId, cardId) {
           </div>
         </div>
         <div class="sim-status ok" data-out="note">Static prefix cached at 90% discount ($0.06/1M vs $0.60/1M).</div>`;
+      break;
+
+    case 'sim-prisoner':
+      body = `
+        <div class="sim-kpis">
+          <div class="sim-kpi accent"><small>Your Score</small><strong data-out="you">0</strong></div>
+          <div class="sim-kpi"><small>Opponent</small><strong data-out="opp">0</strong></div>
+          <div class="sim-kpi"><small>Rounds</small><strong data-out="rnd">0</strong></div>
+        </div>
+        <div class="sim-controls">
+          <div class="sim-toggle-row">
+            <label>Opponent:</label>
+            <select data-sim-select="strategy" class="sim-select">
+              <option value="tft" selected>Tit-for-Tat (mirrors last)</option>
+              <option value="defect">Always Defect</option>
+              <option value="coop">Always Cooperate</option>
+            </select>
+          </div>
+          <div class="sim-btn-row">
+            <button type="button" class="sim-btn primary" data-sim-btn="pd-coop">Cooperate</button>
+            <button type="button" class="sim-btn" data-sim-btn="pd-defect">Defect</button>
+            <button type="button" class="sim-btn" data-sim-btn="pd-reset">Reset</button>
+          </div>
+        </div>
+        <div class="sim-status" data-out="note">Both Coop = +3/+3 · You Defect/Opp Coop = +5/0 · Both Defect = +1/+1.</div>`;
+      break;
+
+    case 'sim-asymmetric':
+      body = `
+        <div class="sim-kpis">
+          <div class="sim-kpi accent"><small>Expected Val</small><strong data-out="ev">+$2,400</strong></div>
+          <div class="sim-kpi"><small>Upside / Loss</small><strong data-out="mult">25×</strong></div>
+          <div class="sim-kpi"><small>Profile</small><strong data-out="prof">CONVEX ✓</strong></div>
+        </div>
+        <div class="sim-controls">
+          ${slider('loss', 'Max Loss ($k)', 1, 100, 1, 1, 'k')}
+          ${slider('gain', 'Upside Gain ($k)', 1, 100, 1, 25, 'k')}
+          ${slider('prob', 'Win Chance %', 5, 95, 5, 20, '%')}
+        </div>
+        <div class="sim-status ok" data-out="note">Small capped downside + huge upside wins even at 20% odds!</div>`;
+      break;
+
+    case 'sim-compound':
+      body = `
+        <div class="sim-kpis">
+          <div class="sim-kpi"><small>Invested</small><strong data-out="inv">₹36 L</strong></div>
+          <div class="sim-kpi accent"><small>Future Val</small><strong data-out="fv">₹3.5 Cr</strong></div>
+          <div class="sim-kpi"><small>Growth Share</small><strong data-out="gsh">90%</strong></div>
+        </div>
+        <div class="sim-bars">
+          <div class="sim-bar-row"><span>Principal</span><div class="sim-bar-track"><div class="sim-bar-fill teal" data-bar="pin" style="width:10%"></div></div></div>
+          <div class="sim-bar-row"><span>Compound</span><div class="sim-bar-track"><div class="sim-bar-fill green" data-bar="cmp" style="width:90%"></div></div></div>
+        </div>
+        <div class="sim-controls">
+          ${slider('mo', 'Monthly (₹k)', 2, 50, 2, 10, 'k')}
+          ${slider('ret', 'Return % / yr', 4, 20, 1, 12, '%')}
+          ${slider('yrs', 'Years (n)', 5, 40, 1, 30, ' yr')}
+        </div>
+        <div class="sim-status ok" data-out="note">Compounding beats your own deposits decisively over decades!</div>`;
       break;
 
     default:
@@ -431,11 +496,78 @@ export function updateSimulator(el) {
       setNoteClass(busted ? 'bad' : 'ok');
       break;
     }
+
+    case 'sim-prisoner': {
+      if (!rlState.has(el)) rlState.set(el, { you: 0, opp: 0, rnd: 0, lastYou: 'C', msg: 'Both Coop = +3/+3 · Defect vs Coop = +5/0 · Both Defect = +1/+1.' });
+      const st = rlState.get(el);
+      setOut('you', String(st.you));
+      setOut('opp', String(st.opp));
+      setOut('rnd', String(st.rnd));
+      setOut('note', st.msg);
+      setNoteClass(st.you >= st.opp ? 'ok' : 'warn');
+      break;
+    }
+
+    case 'sim-asymmetric': {
+      const loss = getNum('loss') * 1000;
+      const gain = getNum('gain') * 1000;
+      const p = getNum('prob') / 100;
+      const ev = p * gain - (1 - p) * loss;
+      const mult = gain / Math.max(loss, 1);
+      setOut('ev', `${ev >= 0 ? '+' : '−'}$${Math.round(Math.abs(ev)).toLocaleString()}`);
+      setOut('mult', `${mult.toFixed(1)}×`);
+      const profile = ev > 0 && mult >= 3 ? 'CONVEX ✓' : ev > 0 ? 'POSITIVE' : 'FRAGILE ×';
+      setOut('prof', profile);
+      setOut('note', ev > 0
+        ? mult >= 3 ? `Positive convex bet! Huge ${mult.toFixed(1)}× upside vs bounded loss.` : 'Positive EV—watch downside size if odds slip.'
+        : 'Negative EV! Risking too much for too little reward.');
+      setNoteClass(ev > 0 && mult >= 3 ? 'ok' : ev > 0 ? 'warn' : 'bad');
+      break;
+    }
+
+    case 'sim-compound': {
+      const mo = getNum('mo') * 1000;
+      const r = getNum('ret') / 100 / 12;
+      const yrs = getNum('yrs');
+      const n = yrs * 12;
+      const inv = mo * n;
+      const fv = r > 0 ? mo * ((Math.pow(1 + r, n) - 1) / r) : inv;
+      const gsh = Math.round(((fv - inv) / Math.max(fv, 1)) * 100);
+      const fmt = (v) => v >= 1e7 ? `₹${(v / 1e7).toFixed(2)} Cr` : `₹${(v / 1e5).toFixed(1)} L`;
+      setOut('inv', fmt(inv));
+      setOut('fv', fmt(fv));
+      setOut('gsh', `${gsh}%`);
+      setBar('pin', (inv / Math.max(fv, 1)) * 100, 'teal');
+      setBar('cmp', ((fv - inv) / Math.max(fv, 1)) * 100, 'green');
+      setOut('note', gsh >= 60 ? `${gsh}% of your wealth came purely from compounding time!` : 'Give time (n) longer—the curve bends dramatically past Year 15.');
+      setNoteClass(gsh >= 60 ? 'ok' : 'warn');
+      break;
+    }
   }
 }
 
 export function handleSimClick(el, btnAction) {
-  if (el.getAttribute('data-sim-id') !== 'sim-rate-limit') return;
+  const simId = el.getAttribute('data-sim-id');
+  if (simId === 'sim-prisoner') {
+    if (!rlState.has(el)) rlState.set(el, { you: 0, opp: 0, rnd: 0, lastYou: 'C', msg: '' });
+    const st = rlState.get(el);
+    if (btnAction === 'pd-reset') {
+      st.you = 0; st.opp = 0; st.rnd = 0; st.lastYou = 'C'; st.msg = 'Reset. Pick Cooperate or Defect!';
+    } else {
+      const strat = el.querySelector('[data-sim-select="strategy"]')?.value || 'tft';
+      const youMove = btnAction === 'pd-coop' ? 'C' : 'D';
+      const oppMove = strat === 'coop' ? 'C' : strat === 'defect' ? 'D' : st.lastYou;
+      let dy = 1, do_ = 1;
+      if (youMove === 'C' && oppMove === 'C') { dy = 3; do_ = 3; }
+      else if (youMove === 'D' && oppMove === 'C') { dy = 5; do_ = 0; }
+      else if (youMove === 'C' && oppMove === 'D') { dy = 0; do_ = 5; }
+      st.you += dy; st.opp += do_; st.rnd += 1; st.lastYou = youMove;
+      st.msg = `R${st.rnd}: You ${youMove==='C'?'Coop':'Defect'} vs Opp ${oppMove==='C'?'Coop':'Defect'} → +${dy} / +${do_}`;
+    }
+    updateSimulator(el);
+    return;
+  }
+  if (simId !== 'sim-rate-limit') return;
   if (!rlState.has(el)) {
     rlState.set(el, { ok: 0, lim: 0, idx: 0, buckets: [0, 0, 0, 0], shared: 0 });
   }
