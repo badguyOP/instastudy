@@ -1,6 +1,6 @@
-# InstaStudy — 7-Track Visual Study Deck App
+# InstaStudy — 8-Track Visual Study Deck App
 
-An InstaXiv-style carousel study platform covering **7 complete tracks** (**226 visual study decks**), **228 annotated inline SVG diagrams**, **11 custom editorial illustrations**, **12 interactive card simulators**, and built-in **PDF study sheet export**:
+An InstaXiv-style carousel study platform covering **8 complete tracks** (**244 visual study decks**), **246 annotated inline SVG diagrams**, **11 custom editorial illustrations**, **13 interactive card simulators**, and built-in **PDF study sheet export**:
 
 1. **Backend & Systems Concepts for Prompt Engineers** (`23 decks` · 6 Modules)
 2. **P2P AI Inference Engine (From Scratch)** (`16 decks` · 5 Phases + M1→M4 RTX 5060 Roadmap)
@@ -9,5 +9,6 @@ An InstaXiv-style carousel study platform covering **7 complete tracks** (**226 
 5. **Sizing Lab — Guesstimates, Market Sizing & Unit Economics** (`42 decks` · 6 Levels + 5 Gates)
 6. **Life & Mental Models — Things Worth Learning** (`72 decks` · 7 Modules)
 7. **Craft, Razors & Inner Game** (`36 decks` · 4 Modules — zero-duplicate companion to Track 6)
+8. **Big-Company SQL & Filtering Logic** (`18 decks` · 5 Stages + interactive `Date → Type → Identity` pipeline lab)
 
 **Zero-build static site** — auto-deploys from **`badguyOP/instastudy`** to Netlify (`netlify.toml`) or Vercel (`vercel.json`).
