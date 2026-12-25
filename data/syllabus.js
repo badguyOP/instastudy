@@ -11,6 +11,7 @@ import { FMVA_CARDS } from './fmva-cards.js';
 import { SIZING_CARDS } from './sizing-cards.js';
 import { LIFE_CARDS } from './life-cards.js';
 import { INNER_CARDS } from './inner-cards.js';
+import { SQL_CARDS } from './sql-cards.js';
 import { DEEP_BACKEND } from './deep-backend.js';
 import { DEEP_P2P } from './deep-p2p.js';
 import { DEEP_PROMPT } from './deep-prompt.js';
@@ -62,8 +63,8 @@ function enrichCard(card) {
 }
 
 export const SYLLABUS_META = {
-  title: 'InstaStudy — 7-Track Visual Learning Library',
-  subtitle: '226 visual carousel decks across 7 complete tracks with briefs, diagrams, illustrations, 12 interactive labs, quizzes & PDF export',
+  title: 'InstaStudy — 8-Track Visual Learning Library',
+  subtitle: '244 visual carousel decks across 8 complete tracks with briefs, diagrams, illustrations, 13 interactive labs, quizzes & PDF export',
   isMock: false
 };
 
@@ -75,7 +76,8 @@ export const TRACKS = [
   { id: 'fmva', label: 'CFI FMVA Playbook' },
   { id: 'sizing', label: 'Sizing Lab' },
   { id: 'life', label: 'Life & Mental Models' },
-  { id: 'inner', label: 'Razors & Inner Game' }
+  { id: 'inner', label: 'Razors & Inner Game' },
+  { id: 'sql', label: 'Big-Co SQL' }
 ];
 
 export const TOPICS = [
@@ -291,6 +293,33 @@ export const TOPICS = [
     id: 'ig-craft', track: 'inner', name: 'Craft & High Agency', monogram: 'C',
     accent: '#047857', glow: '#6ee7b7', dot: '#34d399', tintBg: 'rgba(52, 211, 153, 0.2)',
     pattern: 'contours', gradient: 'radial-gradient(circle at 30% 24%, #065f46 0%, #022c22 52%, #021a14 100%)'
+  },
+
+  // ---- Track 8: Big-Company SQL & Filtering Logic (18 Decks) ----
+  {
+    id: 'sql-found', track: 'sql', name: 'SQL Foundations', monogram: 'Q',
+    accent: '#0369a1', glow: '#7dd3fc', dot: '#38bdf8', tintBg: 'rgba(56, 189, 248, 0.2)',
+    pattern: 'grid', gradient: 'radial-gradient(circle at 74% 22%, #075985 0%, #0c4a6e 52%, #042235 100%)'
+  },
+  {
+    id: 'sql-joins', track: 'sql', name: 'Joins & Sets', monogram: '⋈',
+    accent: '#0f766e', glow: '#5eead4', dot: '#2dd4bf', tintBg: 'rgba(45, 212, 191, 0.2)',
+    pattern: 'waves', gradient: 'radial-gradient(circle at 30% 24%, #115e59 0%, #063b38 52%, #041c1b 100%)'
+  },
+  {
+    id: 'sql-cte', track: 'sql', name: 'CTEs & Writes', monogram: 'W',
+    accent: '#4338ca', glow: '#a5b4fc', dot: '#818cf8', tintBg: 'rgba(129, 140, 248, 0.2)',
+    pattern: 'orbits', gradient: 'radial-gradient(circle at 74% 24%, #3730a3 0%, #1e1b4b 52%, #0d0c26 100%)'
+  },
+  {
+    id: 'sql-window', track: 'sql', name: 'Window Analytics', monogram: '▤',
+    accent: '#047857', glow: '#6ee7b7', dot: '#34d399', tintBg: 'rgba(52, 211, 153, 0.2)',
+    pattern: 'contours', gradient: 'radial-gradient(circle at 72% 24%, #065f46 0%, #022c22 52%, #021a14 100%)'
+  },
+  {
+    id: 'sql-perf', track: 'sql', name: 'Plans & Big-Co', monogram: '⚡',
+    accent: '#6d28d9', glow: '#d8b4fe', dot: '#a855f7', tintBg: 'rgba(168, 85, 247, 0.22)',
+    pattern: 'dots', gradient: 'radial-gradient(circle at 72% 24%, #5b21b6 0%, #2e1065 52%, #14072b 100%)'
   }
 ];
 
@@ -341,7 +370,13 @@ export const UNITS = [
   { id: 'ig-m1', track: 'inner', label: 'Inner · M1', title: 'Razors, Strategy & Truth Tools (10 decks)' },
   { id: 'ig-m2', track: 'inner', label: 'Inner · M2', title: 'Power, Status & Social Reality (8 decks)' },
   { id: 'ig-m3', track: 'inner', label: 'Inner · M3', title: 'Mind, Nervous System & Inner Work (9 decks)' },
-  { id: 'ig-m4', track: 'inner', label: 'Inner · M4', title: 'Craft, Focus & Deep Execution (9 decks)' }
+  { id: 'ig-m4', track: 'inner', label: 'Inner · M4', title: 'Craft, Focus & Deep Execution (9 decks)' },
+  // Track 8: Big-Company SQL & Filtering Logic
+  { id: 'sql-s1', track: 'sql', label: 'SQL · Stage 1', title: 'Foundations & Filtering Mechanics (4 decks)' },
+  { id: 'sql-s2', track: 'sql', label: 'SQL · Stage 2', title: 'Relational Joins & Set Logic (3 decks)' },
+  { id: 'sql-s3', track: 'sql', label: 'SQL · Stage 3', title: 'Structuring Multi-Step Queries & DML (3 decks)' },
+  { id: 'sql-s4', track: 'sql', label: 'SQL · Stage 4', title: 'Analytical & Time-Series SQL (4 decks)' },
+  { id: 'sql-s5', track: 'sql', label: 'SQL · Stage 5', title: 'Warehouse Performance & Big-Co Logic (4 decks)' }
 ];
 
-export const CARDS = [...BACKEND_CARDS, ...P2P_CARDS, ...PROMPT_CARDS, ...FMVA_CARDS, ...SIZING_CARDS, ...LIFE_CARDS, ...INNER_CARDS].map(enrichCard);
+export const CARDS = [...BACKEND_CARDS, ...P2P_CARDS, ...PROMPT_CARDS, ...FMVA_CARDS, ...SIZING_CARDS, ...LIFE_CARDS, ...INNER_CARDS, ...SQL_CARDS].map(enrichCard);
