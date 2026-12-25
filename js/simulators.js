@@ -1,7 +1,11 @@
 // ============================================================
-// InstaStudy Interactive Card Simulators (13 labs across 6 tracks)
+// InstaStudy Interactive Card Simulators (64 labs across 8 tracks)
 // Pure vanilla JS, zero dependencies, instant live feedback.
 // ============================================================
+import { SIMS_MAP as BE_PE_MAP, SIMS_PDF as BE_PE_PDF, renderSim as renderBePe, updateSim as updateBePe, clickSim as clickBePe } from './sim-backend-prompt.js';
+import { SIMS_MAP as P2P_SQL_MAP, SIMS_PDF as P2P_SQL_PDF, renderSim as renderP2pSql, updateSim as updateP2pSql, clickSim as clickP2pSql } from './sim-p2p-sql.js';
+import { SIMS_MAP as SZ_FMVA_MAP, SIMS_PDF as SZ_FMVA_PDF, renderSim as renderSzFmva, updateSim as updateSzFmva, clickSim as clickSzFmva } from './sim-sizing-fmva.js';
+import { SIMS_MAP as LIFE_INNER_MAP, SIMS_PDF as LIFE_INNER_PDF, renderSim as renderLifeInner, updateSim as updateLifeInner, clickSim as clickLifeInner } from './sim-life-inner.js';
 
 export const CARD_SIMS = {
   'sz-11':  { simId: 'sim-tam-sam-som', title: 'Try it: Live TAM → SAM → SOM Filter' },
@@ -16,7 +20,11 @@ export const CARD_SIMS = {
   'life-2':   { simId: 'sim-prisoner',     title: 'Try it: Prisoner’s Dilemma (Repeated Game)' },
   'life-41':  { simId: 'sim-asymmetric',   title: 'Try it: Asymmetric Risk & EV Lab' },
   'life-43':  { simId: 'sim-compound',     title: 'Try it: Compound Interest Curve' },
-  'sql-18':   { simId: 'sim-sql-pipeline', title: 'Try it: Big-Company Date → Type → Identity Pipeline' }
+  'sql-18':   { simId: 'sim-sql-pipeline', title: 'Try it: Big-Company Date → Type → Identity Pipeline' },
+  ...BE_PE_MAP,
+  ...P2P_SQL_MAP,
+  ...SZ_FMVA_MAP,
+  ...LIFE_INNER_MAP
 };
 
 export const SIM_PDF_SUMMARY = {
@@ -32,7 +40,11 @@ export const SIM_PDF_SUMMARY = {
   'sim-prisoner':    'Interactive lab: play repeated Prisoner’s Dilemma rounds against Tit-for-Tat or Always Defect.',
   'sim-asymmetric':  'Interactive lab: test downside loss, upside gain and win odds for EV & convex vs fragile payoff.',
   'sim-compound':    'Interactive lab: vary monthly deposit, annual return % and years to see pure compounding growth.',
-  'sim-sql-pipeline':'Interactive lab: toggle SARGable Date pruning, Type narrowing & Identity dedupe across 1B raw rows.'
+  'sim-sql-pipeline':'Interactive lab: toggle SARGable Date pruning, Type narrowing & Identity dedupe across 1B raw rows.',
+  ...BE_PE_PDF,
+  ...P2P_SQL_PDF,
+  ...SZ_FMVA_PDF,
+  ...LIFE_INNER_PDF
 };
 
 const slider = (key, label, min, max, step, val, unit = '') => `
@@ -313,21 +325,25 @@ export function renderSimulatorMarkup(simId, cardId) {
       break;
 
     default:
-      body = '<p class="slide-body-text">Simulator unavailable.</p>';
+      body = renderBePe(simId, cardId)
+        ?? renderP2pSql(simId, cardId)
+        ?? renderSzFmva(simId, cardId)
+        ?? renderLifeInner(simId, cardId)
+        ?? '<p class="slide-body-text">Simulator unavailable.</p>';
   }
 
   return `<div class="sim-card" data-sim-id="${simId}" data-sim-card="${cardId}">${body}</div>`;
 }
 
-// Per-instance state for stateful click simulator (rate limiter)
+// Per-instance state for stateful click simulators
 const rlState = new WeakMap();
 
-export function updateSimulator(el) {
-  const simId = el.getAttribute('data-sim-id');
+function makeSimHelpers(el) {
   const getNum = (k, def = 0) => Number(el.querySelector(`[data-sim-input="${k}"]`)?.value ?? def);
   const getSel = (k, def = '') => el.querySelector(`[data-sim-select="${k}"]`)?.value ?? def;
   const getChk = (k) => !!el.querySelector(`[data-sim-check="${k}"]`)?.checked;
   const setOut = (k, v) => { const n = el.querySelector(`[data-out="${k}"]`); if (n) n.textContent = v; };
+  const setHtml = (k, html) => { const n = el.querySelector(`[data-out="${k}"]`); if (n) n.innerHTML = html; };
   const setNoteClass = (cls) => {
     const n = el.querySelector('[data-out="note"]');
     if (n) { n.classList.remove('ok', 'warn', 'bad'); if (cls) n.classList.add(cls); }
@@ -338,6 +354,13 @@ export function updateSimulator(el) {
     b.style.width = `${Math.max(2, Math.min(100, pct))}%`;
     if (cls) { b.classList.remove('teal', 'green', 'red', 'amber'); b.classList.add(cls); }
   };
+  return { getNum, getSel, getChk, setOut, setHtml, setNoteClass, setBar, stateMap: rlState };
+}
+
+export function updateSimulator(el) {
+  const simId = el.getAttribute('data-sim-id');
+  const helpers = makeSimHelpers(el);
+  const { getNum, getSel, getChk, setOut, setNoteClass, setBar } = helpers;
 
   // Echo slider values
   el.querySelectorAll('[data-sim-input]').forEach((inp) => {
@@ -595,11 +618,27 @@ export function updateSimulator(el) {
       }
       break;
     }
+
+    default:
+      updateBePe(simId, el, helpers)
+        || updateP2pSql(simId, el, helpers)
+        || updateSzFmva(simId, el, helpers)
+        || updateLifeInner(simId, el, helpers);
+      break;
   }
 }
 
 export function handleSimClick(el, btnAction) {
   const simId = el.getAttribute('data-sim-id');
+  const helpers = makeSimHelpers(el);
+  if (
+    clickBePe(simId, el, btnAction, helpers)
+    || clickP2pSql(simId, el, btnAction, helpers)
+    || clickSzFmva(simId, el, btnAction, helpers)
+    || clickLifeInner(simId, el, btnAction, helpers)
+  ) {
+    return;
+  }
   if (simId === 'sim-prisoner') {
     if (!rlState.has(el)) rlState.set(el, { you: 0, opp: 0, rnd: 0, lastYou: 'C', msg: '' });
     const st = rlState.get(el);
