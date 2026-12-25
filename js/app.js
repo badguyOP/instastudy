@@ -6,6 +6,7 @@ import { SYLLABUS_META, TRACKS, TOPICS, UNITS, CARDS } from '../data/syllabus.js
 import { ICONS, escapeHtml, renderCarousel, renderStudyCard } from './renderers.js';
 import { DIAGRAM_BUILDERS } from './diagrams.js';
 import { downloadCardPdf, openPrintableStudySheet } from './pdf.js';
+import { initAllSimulators, updateSimulator, handleSimClick } from './simulators.js';
 
 const STORAGE_KEY = 'instastudy_state_v1';
 
@@ -345,6 +346,7 @@ function renderMainView() {
   else if (ui.route === 'explore') renderExploreView();
   else if (ui.route === 'library') renderLibraryView();
   else if (ui.route === 'settings') renderSettingsView();
+  initAllSimulators(mainEl);
 }
 
 function renderFeedView() {
@@ -738,6 +740,7 @@ function renderFlowOverlay() {
     </div>`;
 
   // Track active card while scrolling in Flow
+  initAllSimulators(flowRoot);
   const scroller = document.getElementById('flow-scroller');
   if (scroller) {
     const obs = new IntersectionObserver((entries) => {
@@ -1273,12 +1276,28 @@ document.getElementById('mobile-theme-btn')?.addEventListener('click', () => {
 document.getElementById('btn-shortcuts')?.addEventListener('click', openShortcutsModal);
 document.getElementById('mobile-progress-pill')?.addEventListener('click', () => navigate('#/library'));
 
-// Touch / pointer swipe inside carousels
+// Touch / pointer swipe inside carousels (safe around interactive sliders/simulators)
 let swipeStart = null;
 document.addEventListener('pointerdown', (e) => {
   const vp = e.target.closest('.carousel-viewport');
-  if (!vp || e.target.closest('button')) return;
+  if (!vp || e.target.closest('button, input, select, textarea, label, .sim-card')) return;
   swipeStart = { x: e.clientX, y: e.clientY, cardId: vp.getAttribute('data-carousel') };
+});
+
+// Live interactive simulator bindings
+document.addEventListener('input', (e) => {
+  const sim = e.target.closest('[data-sim-id]');
+  if (sim) updateSimulator(sim);
+});
+document.addEventListener('change', (e) => {
+  const sim = e.target.closest('[data-sim-id]');
+  if (sim) updateSimulator(sim);
+});
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-sim-btn]');
+  if (!btn) return;
+  const sim = btn.closest('[data-sim-id]');
+  if (sim) handleSimClick(sim, btn.getAttribute('data-sim-btn'));
 });
 document.addEventListener('pointerup', (e) => {
   if (!swipeStart) return;
