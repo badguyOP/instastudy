@@ -121,6 +121,22 @@ export function renderSlide(slide, index, total, card, topic, state) {
   const kickerColor = `color: ${accent};`;
 
   switch (slide.type) {
+    case 'brief':
+      inner = `
+        <h3 class="slide-heading">${escapeHtml(slide.title)}</h3>
+        ${(slide.paragraphs || []).map((p) => `<p class="brief-para">${escapeHtml(p)}</p>`).join('')}
+        ${slide.analogy ? `
+          <div class="analogy-box">
+            <div class="analogy-label">Analogy / Mental Model</div>
+            <p class="analogy-text">${escapeHtml(slide.analogy)}</p>
+          </div>` : ''}
+        ${slide.terms?.length ? `
+          <div class="term-chips">
+            ${slide.terms.map((t) => `<span class="term-chip">${escapeHtml(t)}</span>`).join('')}
+          </div>` : ''}
+        ${slide.remember ? `<p class="brief-takeaway"><strong>Core idea:</strong> ${escapeHtml(slide.remember)}</p>` : ''}`;
+      break;
+
     case 'concept':
     case 'compare':
       inner = `
