@@ -160,6 +160,17 @@ export function downloadCardPdf(card, topic) {
     drawText(tag, 'F2', 8, '0.4 0.3 0.7', 12);
     if (s.title) drawText(s.title, 'F2', 12, '0.1 0.1 0.12', 16, 66);
 
+    if (s.paragraphs?.length) {
+      for (const p of s.paragraphs) drawText(p, 'F1', 9.5, '0.2 0.2 0.23', 13.4, 86);
+      y -= 2;
+    }
+    if (s.analogy) {
+      drawText(`Analogy: ${s.analogy}`, 'F2', 9.2, '0.28 0.22 0.55', 13, 84, 8);
+      y -= 2;
+    }
+    if (s.remember) {
+      drawText(`Core idea: ${s.remember}`, 'F2', 9.2, '0.12 0.36 0.24', 12.8, 84, 4);
+    }
     if (s.body) drawText(s.body, 'F1', 9.6, '0.2 0.2 0.23', 13.5, 86);
     if (s.intro) drawText(s.intro, 'F1', 9.6, '0.2 0.2 0.23', 13.5, 86);
 
@@ -255,6 +266,9 @@ export function openPrintableStudySheet(card, topic, diagramBuilders) {
   const sections = card.slides.map((s) => {
     if (s.type === 'cover') return '';
     let body = '';
+    if (s.paragraphs?.length) body += s.paragraphs.map((p) => `<p>${p}</p>`).join('');
+    if (s.analogy) body += `<div class="compare"><div class="after" style="grid-column:1/-1;"><strong>Analogy / Mental Model:</strong> ${s.analogy}</div></div>`;
+    if (s.remember) body += `<p class="ans"><strong>Core idea:</strong> ${s.remember}</p>`;
     if (s.body) body += `<p>${s.body}</p>`;
     if (s.intro) body += `<p>${s.intro}</p>`;
     if (s.src) body += `<figure><img src="${new URL(s.src, location.href).href}" style="max-width:100%;max-height:300px;border-radius:8px;border:1px solid #ddd;"/>${s.caption ? `<figcaption>${s.caption}</figcaption>` : ''}</figure>`;
