@@ -978,13 +978,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 
 .track-switcher {
   display: flex;
-  gap: 7px;
-  overflow-x: auto;
+  flex-wrap: wrap;
+  gap: 6px;
   padding: 6px 0 10px;
-  scrollbar-width: none;
 }
-
-.track-switcher::-webkit-scrollbar { display: none; }
 
 .spec-code-block {
   background: #11131a;
@@ -2377,7 +2374,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .feed-tabs-bar {
     padding: 4px 14px 0;
   }
-  .feed-topic-row, .feed-sublabel, .mock-banner {
+  .feed-topic-row, .track-switcher, .feed-sublabel, .mock-banner {
     margin-left: 14px;
     margin-right: 14px;
   }
