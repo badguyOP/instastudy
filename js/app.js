@@ -342,7 +342,7 @@ function renderRightRail() {
 
     <div class="rail-footer">
       <strong>8 Complete Study Tracks (${CARDS.length} decks)</strong><br/>
-      BE (${beCards.length}) · P2P (${p2pCards.length}) · PE (${peCards.length}) · FMVA (${fmvaCards.length}) · SZ (${szCards.length}) · Life (${lifeCards.length}) · Inner (${igCards.length}) · SQL (${sqlCards.length}). 13 interactive labs + PDF export on every deck.
+      BE (${beCards.length}) · P2P (${p2pCards.length}) · PE (${peCards.length}) · FMVA (${fmvaCards.length}) · SZ (${szCards.length}) · Life (${lifeCards.length}) · Inner (${igCards.length}) · SQL (${sqlCards.length}). 64 interactive labs + PDF export on every deck.
     </div>`;
 }
 
@@ -403,7 +403,7 @@ function renderFeedView() {
       </div>
 
       <div class="mock-banner">
-        <span><strong>${CARDS.length} visual decks</strong> across 8 tracks — briefs, diagrams, 13 interactive labs &amp; PDF export.</span>
+        <span><strong>${CARDS.length} visual decks</strong> across 8 tracks — briefs, diagrams, 64 interactive labs &amp; PDF export.</span>
         <button type="button" class="badge-inline" data-action="launch-flow">Try Flow ↗</button>
       </div>
 
