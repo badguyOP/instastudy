@@ -287,12 +287,14 @@ function renderRightRail() {
   const fmvaCards = CARDS.filter((c) => c.track === 'fmva');
   const szCards = CARDS.filter((c) => c.track === 'sizing');
   const lifeCards = CARDS.filter((c) => c.track === 'life');
+  const igCards = CARDS.filter((c) => c.track === 'inner');
   const beDone = beCards.filter((c) => state.mastered.includes(c.id)).length;
   const p2pDone = p2pCards.filter((c) => state.mastered.includes(c.id)).length;
   const peDone = peCards.filter((c) => state.mastered.includes(c.id)).length;
   const fmvaDone = fmvaCards.filter((c) => state.mastered.includes(c.id)).length;
   const szDone = szCards.filter((c) => state.mastered.includes(c.id)).length;
   const lifeDone = lifeCards.filter((c) => state.mastered.includes(c.id)).length;
+  const igDone = igCards.filter((c) => state.mastered.includes(c.id)).length;
   const visibleTopics = ui.track === 'all' ? TOPICS : TOPICS.filter((t) => t.track === ui.track);
   const upNext = CARDS.filter((c) => !state.mastered.includes(c.id) && (ui.track === 'all' || c.track === ui.track)).slice(0, 5);
 
@@ -300,7 +302,7 @@ function renderRightRail() {
     <div class="rail-card">
       <h2 class="rail-heading">Study Progress</h2>
       <div class="rail-big-stat">${masteredCount} / ${totalCount}</div>
-      <p class="rail-sub">${pct}% mastered · BE ${beDone}/${beCards.length} · P2P ${p2pDone}/${p2pCards.length} · PE ${peDone}/${peCards.length} · FMVA ${fmvaDone}/${fmvaCards.length} · SZ ${szDone}/${szCards.length} · LIFE ${lifeDone}/${lifeCards.length}</p>
+      <p class="rail-sub">${pct}% mastered · BE ${beDone}/${beCards.length} · P2P ${p2pDone}/${p2pCards.length} · PE ${peDone}/${peCards.length} · FMVA ${fmvaDone}/${fmvaCards.length} · SZ ${szDone}/${szCards.length} · LIFE ${lifeDone}/${lifeCards.length} · IG ${igDone}/${igCards.length}</p>
       <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
       <button type="button" class="rail-cta" data-action="launch-flow">
         <span>Open Flow Reader</span>
@@ -337,8 +339,8 @@ function renderRightRail() {
     </div>
 
     <div class="rail-footer">
-      <strong>6 Complete Study Tracks (${CARDS.length} decks)</strong><br/>
-      Backend (${beCards.length}) · P2P (${p2pCards.length}) · Prompt (${peCards.length}) · FMVA (${fmvaCards.length}) · Sizing (${szCards.length}) · Life (${lifeCards.length}). 12 interactive labs + PDF export on every deck.
+      <strong>7 Complete Study Tracks (${CARDS.length} decks)</strong><br/>
+      BE (${beCards.length}) · P2P (${p2pCards.length}) · PE (${peCards.length}) · FMVA (${fmvaCards.length}) · SZ (${szCards.length}) · Life (${lifeCards.length}) · Inner (${igCards.length}). 12 interactive labs + PDF export on every deck.
     </div>`;
 }
 
@@ -399,7 +401,7 @@ function renderFeedView() {
       </div>
 
       <div class="mock-banner">
-        <span><strong>${CARDS.length} visual decks</strong> across 6 tracks — briefs, diagrams, 12 interactive labs &amp; PDF export.</span>
+        <span><strong>${CARDS.length} visual decks</strong> across 7 tracks — briefs, diagrams, 12 interactive labs &amp; PDF export.</span>
         <button type="button" class="badge-inline" data-action="launch-flow">Try Flow ↗</button>
       </div>
 
