@@ -3,6 +3,7 @@
 // ============================================================
 import { BACKEND_DIAGRAMS } from './diagrams-backend.js';
 import { P2P_DIAGRAMS } from './diagrams-p2p.js';
+import { PROMPT_DIAGRAMS } from './diagrams-prompt.js';
 
 export function renderCoverPattern(pattern, accentGlow = '#c084fc') {
   switch (pattern) {
@@ -118,5 +119,6 @@ export function renderCoverPattern(pattern, accentGlow = '#c084fc') {
 
 export const DIAGRAM_BUILDERS = {
   ...BACKEND_DIAGRAMS,
-  ...P2P_DIAGRAMS
+  ...P2P_DIAGRAMS,
+  ...PROMPT_DIAGRAMS
 };
