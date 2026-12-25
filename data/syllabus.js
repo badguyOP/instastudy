@@ -12,28 +12,44 @@ import { SIZING_CARDS } from './sizing-cards.js';
 import { DEEP_BACKEND } from './deep-backend.js';
 import { DEEP_P2P } from './deep-p2p.js';
 import { DEEP_PROMPT } from './deep-prompt.js';
+import { CARD_SIMS, SIM_PDF_SUMMARY } from '../js/simulators.js';
 
 const DEEP_NOTES = { ...DEEP_BACKEND, ...DEEP_P2P, ...DEEP_PROMPT };
 
 function enrichCard(card) {
   const extra = DEEP_NOTES[card.id];
-  if (!extra) return card;
   const slides = [...card.slides];
 
-  // Insert plain-English brief right after cover (index 1)
-  if (extra.brief && !slides.some((s) => s.type === 'brief')) {
-    const briefSlide = {
-      ...extra.brief,
-      terms: extra.brief.terms || card.keyTerms || []
-    };
-    slides.splice(1, 0, briefSlide);
+  if (extra) {
+    // Insert plain-English brief right after cover (index 1)
+    if (extra.brief && !slides.some((s) => s.type === 'brief')) {
+      const briefSlide = {
+        ...extra.brief,
+        terms: extra.brief.terms || card.keyTerms || []
+      };
+      slides.splice(1, 0, briefSlide);
+    }
+
+    // Insert real-world worked example before pitfalls / quiz / takeaways if card doesn't already have one
+    if (extra.example && !slides.some((s) => s.type === 'example')) {
+      const insertAt = slides.findIndex((s) => s.type === 'pitfalls' || s.type === 'quiz' || s.type === 'takeaways');
+      if (insertAt >= 0) slides.splice(insertAt, 0, extra.example);
+      else slides.push(extra.example);
+    }
   }
 
-  // Insert real-world worked example before pitfalls / quiz / takeaways if card doesn't already have one
-  if (extra.example && !slides.some((s) => s.type === 'example')) {
-    const insertAt = slides.findIndex((s) => s.type === 'pitfalls' || s.type === 'quiz' || s.type === 'takeaways');
-    if (insertAt >= 0) slides.splice(insertAt, 0, extra.example);
-    else slides.push(extra.example);
+  // Insert interactive simulator right after diagram / equation / brief if mapped (ALL tracks!)
+  const simMeta = CARD_SIMS[card.id];
+  if (simMeta && !slides.some((s) => s.type === 'sim')) {
+    const diagIdx = slides.findIndex((s) => s.type === 'diagram');
+    const insertSimAt = diagIdx >= 0 ? diagIdx + 1 : Math.min(2, slides.length);
+    slides.splice(insertSimAt, 0, {
+      type: 'sim',
+      kicker: 'Interactive lab',
+      title: simMeta.title,
+      simId: simMeta.simId,
+      caption: SIM_PDF_SUMMARY[simMeta.simId] || ''
+    });
   }
 
   return {
