@@ -10,6 +10,7 @@ import { PROMPT_CARDS } from './prompt-cards.js';
 import { FMVA_CARDS } from './fmva-cards.js';
 import { SIZING_CARDS } from './sizing-cards.js';
 import { LIFE_CARDS } from './life-cards.js';
+import { INNER_CARDS } from './inner-cards.js';
 import { DEEP_BACKEND } from './deep-backend.js';
 import { DEEP_P2P } from './deep-p2p.js';
 import { DEEP_PROMPT } from './deep-prompt.js';
@@ -61,8 +62,8 @@ function enrichCard(card) {
 }
 
 export const SYLLABUS_META = {
-  title: 'InstaStudy — 6-Track Engineering, AI, Finance, Sizing & Life Library',
-  subtitle: '190 visual carousel decks across 6 complete tracks with briefs, diagrams, illustrations, 12 interactive labs, quizzes & PDF export',
+  title: 'InstaStudy — 7-Track Visual Learning Library',
+  subtitle: '226 visual carousel decks across 7 complete tracks with briefs, diagrams, illustrations, 12 interactive labs, quizzes & PDF export',
   isMock: false
 };
 
@@ -73,7 +74,8 @@ export const TRACKS = [
   { id: 'prompt', label: 'Prompt Engineering' },
   { id: 'fmva', label: 'CFI FMVA Playbook' },
   { id: 'sizing', label: 'Sizing Lab' },
-  { id: 'life', label: 'Life & Mental Models' }
+  { id: 'life', label: 'Life & Mental Models' },
+  { id: 'inner', label: 'Razors & Inner Game' }
 ];
 
 export const TOPICS = [
@@ -267,6 +269,28 @@ export const TOPICS = [
     id: 'life-character', track: 'life', name: 'Learning & Character', monogram: '★',
     accent: '#0f766e', glow: '#5eead4', dot: '#2dd4bf', tintBg: 'rgba(45, 212, 191, 0.2)',
     pattern: 'waves', gradient: 'radial-gradient(circle at 32% 24%, #0f766e 0%, #134e4a 52%, #042422 100%)'
+  },
+
+  // ---- Track 7: Craft, Razors & Inner Game (36 Decks) ----
+  {
+    id: 'ig-razors', track: 'inner', name: 'Razors & Truth', monogram: 'R',
+    accent: '#b45309', glow: '#fde68a', dot: '#fbbf24', tintBg: 'rgba(251, 191, 36, 0.2)',
+    pattern: 'grid', gradient: 'radial-gradient(circle at 74% 24%, #92400e 0%, #451a03 52%, #1d0c04 100%)'
+  },
+  {
+    id: 'ig-power', track: 'inner', name: 'Power & Dynamics', monogram: 'W',
+    accent: '#9f1239', glow: '#fda4af', dot: '#fb7185', tintBg: 'rgba(251, 113, 133, 0.2)',
+    pattern: 'dots', gradient: 'radial-gradient(circle at 72% 22%, #881337 0%, #4c0519 52%, #1e050d 100%)'
+  },
+  {
+    id: 'ig-inner', track: 'inner', name: 'Mind & Inner Work', monogram: 'I',
+    accent: '#6d28d9', glow: '#d8b4fe', dot: '#a855f7', tintBg: 'rgba(168, 85, 247, 0.22)',
+    pattern: 'orbits', gradient: 'radial-gradient(circle at 74% 24%, #5b21b6 0%, #2e1065 52%, #14072b 100%)'
+  },
+  {
+    id: 'ig-craft', track: 'inner', name: 'Craft & High Agency', monogram: 'C',
+    accent: '#047857', glow: '#6ee7b7', dot: '#34d399', tintBg: 'rgba(52, 211, 153, 0.2)',
+    pattern: 'contours', gradient: 'radial-gradient(circle at 30% 24%, #065f46 0%, #022c22 52%, #021a14 100%)'
   }
 ];
 
@@ -312,7 +336,12 @@ export const UNITS = [
   { id: 'life-m4', track: 'life', label: 'Life · M4', title: 'Money, Risk & Long-Term Wealth (7 decks)' },
   { id: 'life-m5', track: 'life', label: 'Life · M5', title: 'History, Power & Society (11 decks)' },
   { id: 'life-m6', track: 'life', label: 'Life · M6', title: 'Philosophy, Meaning & Language (9 decks)' },
-  { id: 'life-m7', track: 'life', label: 'Life · M7', title: 'Meta-Learning & Character (9 decks)' }
+  { id: 'life-m7', track: 'life', label: 'Life · M7', title: 'Meta-Learning & Character (9 decks)' },
+  // Track 7: Craft, Razors & Inner Game
+  { id: 'ig-m1', track: 'inner', label: 'Inner · M1', title: 'Razors, Strategy & Truth Tools (10 decks)' },
+  { id: 'ig-m2', track: 'inner', label: 'Inner · M2', title: 'Power, Status & Social Reality (8 decks)' },
+  { id: 'ig-m3', track: 'inner', label: 'Inner · M3', title: 'Mind, Nervous System & Inner Work (9 decks)' },
+  { id: 'ig-m4', track: 'inner', label: 'Inner · M4', title: 'Craft, Focus & Deep Execution (9 decks)' }
 ];
 
-export const CARDS = [...BACKEND_CARDS, ...P2P_CARDS, ...PROMPT_CARDS, ...FMVA_CARDS, ...SIZING_CARDS, ...LIFE_CARDS].map(enrichCard);
+export const CARDS = [...BACKEND_CARDS, ...P2P_CARDS, ...PROMPT_CARDS, ...FMVA_CARDS, ...SIZING_CARDS, ...LIFE_CARDS, ...INNER_CARDS].map(enrichCard);
