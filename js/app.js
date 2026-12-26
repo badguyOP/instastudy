@@ -290,6 +290,7 @@ function renderRightRail() {
   const igCards = CARDS.filter((c) => c.track === 'inner');
   const sqlCards = CARDS.filter((c) => c.track === 'sql');
   const mnCards = CARDS.filter((c) => c.track === 'money');
+  const mktCards = CARDS.filter((c) => c.track === 'marketing');
   const beDone = beCards.filter((c) => state.mastered.includes(c.id)).length;
   const p2pDone = p2pCards.filter((c) => state.mastered.includes(c.id)).length;
   const peDone = peCards.filter((c) => state.mastered.includes(c.id)).length;
@@ -299,6 +300,7 @@ function renderRightRail() {
   const igDone = igCards.filter((c) => state.mastered.includes(c.id)).length;
   const sqlDone = sqlCards.filter((c) => state.mastered.includes(c.id)).length;
   const mnDone = mnCards.filter((c) => state.mastered.includes(c.id)).length;
+  const mktDone = mktCards.filter((c) => state.mastered.includes(c.id)).length;
   const visibleTopics = ui.track === 'all' ? TOPICS : TOPICS.filter((t) => t.track === ui.track);
   const upNext = CARDS.filter((c) => !state.mastered.includes(c.id) && (ui.track === 'all' || c.track === ui.track)).slice(0, 5);
 
@@ -306,7 +308,7 @@ function renderRightRail() {
     <div class="rail-card">
       <h2 class="rail-heading">Study Progress</h2>
       <div class="rail-big-stat">${masteredCount} / ${totalCount}</div>
-      <p class="rail-sub">${pct}% mastered · BE ${beDone}/${beCards.length} · P2P ${p2pDone}/${p2pCards.length} · PE ${peDone}/${peCards.length} · FMVA ${fmvaDone}/${fmvaCards.length} · SZ ${szDone}/${szCards.length} · LIFE ${lifeDone}/${lifeCards.length} · IG ${igDone}/${igCards.length} · SQL ${sqlDone}/${sqlCards.length} · MN ${mnDone}/${mnCards.length}</p>
+      <p class="rail-sub">${pct}% mastered · BE ${beDone}/${beCards.length} · P2P ${p2pDone}/${p2pCards.length} · PE ${peDone}/${peCards.length} · FMVA ${fmvaDone}/${fmvaCards.length} · SZ ${szDone}/${szCards.length} · LIFE ${lifeDone}/${lifeCards.length} · IG ${igDone}/${igCards.length} · SQL ${sqlDone}/${sqlCards.length} · MN ${mnDone}/${mnCards.length} · MKT ${mktDone}/${mktCards.length}</p>
       <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
       <button type="button" class="rail-cta" data-action="launch-flow">
         <span>Open Flow Reader</span>
@@ -343,17 +345,38 @@ function renderRightRail() {
     </div>
 
     <div class="rail-footer">
-      <strong>9 Complete Study Tracks (${CARDS.length} decks)</strong><br/>
-      BE (${beCards.length}) · P2P (${p2pCards.length}) · PE (${peCards.length}) · FMVA (${fmvaCards.length}) · SZ (${szCards.length}) · Life (${lifeCards.length}) · Inner (${igCards.length}) · SQL (${sqlCards.length}) · Money (${mnCards.length}). 75 interactive labs + PDF export on every deck.
+      <strong>10 Complete Study Tracks (${CARDS.length} decks)</strong><br/>
+      BE (${beCards.length}) · P2P (${p2pCards.length}) · PE (${peCards.length}) · FMVA (${fmvaCards.length}) · SZ (${szCards.length}) · Life (${lifeCards.length}) · Inner (${igCards.length}) · SQL (${sqlCards.length}) · Money (${mnCards.length}) · Mkt (${mktCards.length}). 78 interactive labs + PDF export on every deck.
     </div>`;
 }
 
 // ---------- Main Views ----------
+let feedObserver = null;
+function attachFeedObserver() {
+  if (feedObserver) {
+    feedObserver.disconnect();
+    feedObserver = null;
+  }
+  const cards = mainEl.querySelectorAll('.study-card');
+  if (!cards.length) return;
+  feedObserver = new IntersectionObserver((entries) => {
+    let best = null;
+    for (const en of entries) {
+      if (en.isIntersecting) {
+        if (!best || en.intersectionRatio > best.intersectionRatio) best = en;
+      }
+    }
+    if (best) ui.activeCardId = best.target.getAttribute('data-card-id');
+  }, { rootMargin: '-12% 0px -45% 0px', threshold: [0.15, 0.5, 0.85] });
+  cards.forEach((el) => feedObserver.observe(el));
+}
+
 function renderMainView() {
   if (ui.route === 'feed') renderFeedView();
   else if (ui.route === 'explore') renderExploreView();
   else if (ui.route === 'library') renderLibraryView();
   else if (ui.route === 'settings') renderSettingsView();
+  if (ui.route === 'feed') attachFeedObserver();
   initAllSimulators(mainEl);
 }
 
@@ -405,7 +428,7 @@ function renderFeedView() {
       </div>
 
       <div class="mock-banner">
-        <span><strong>${CARDS.length} visual decks</strong> across 9 tracks — briefs, diagrams, 75 interactive labs &amp; PDF export.</span>
+        <span><strong>${CARDS.length} visual decks</strong> across 10 tracks — briefs, diagrams, 78 interactive labs &amp; PDF export.</span>
         <button type="button" class="badge-inline" data-action="launch-flow">Try Flow ↗</button>
       </div>
 
@@ -747,10 +770,21 @@ function renderFlowOverlay() {
       }).join('')}
     </div>`;
 
-  // Track active card while scrolling in Flow
-  initAllSimulators(flowRoot);
+  // Track active card & lazily hydrate nearby simulators in Flow
   const scroller = document.getElementById('flow-scroller');
   if (scroller) {
+    const firstItems = scroller.querySelectorAll('.flow-item');
+    firstItems.forEach((item, idx) => { if (idx < 2) initAllSimulators(item); });
+    const simObs = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          initAllSimulators(en.target);
+          simObs.unobserve(en.target);
+        }
+      });
+    }, { root: scroller, rootMargin: '100% 0px' });
+    firstItems.forEach((item, idx) => { if (idx >= 2) simObs.observe(item); });
+
     const obs = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
         if (en.isIntersecting) {
@@ -758,7 +792,7 @@ function renderFlowOverlay() {
         }
       });
     }, { root: scroller, threshold: 0.6 });
-    scroller.querySelectorAll('.flow-item').forEach((item) => obs.observe(item));
+    firstItems.forEach((item) => obs.observe(item));
   }
 }
 
@@ -784,7 +818,10 @@ function goToSlide(cardId, nextIdx) {
     vp.classList.toggle('is-light-slide', isLight);
 
     const track = vp.querySelector('.carousel-track');
-    if (track) track.style.transform = `translateX(-${clamped * 100}%)`;
+    if (track) {
+      track.classList.remove('is-dragging');
+      track.style.transform = `translate3d(-${clamped * 100}%, 0, 0)`;
+    }
 
     vp.querySelectorAll('.story-seg').forEach((seg, i) => seg.classList.toggle('done', i <= clamped));
 
@@ -1284,13 +1321,77 @@ document.getElementById('mobile-theme-btn')?.addEventListener('click', () => {
 document.getElementById('btn-shortcuts')?.addEventListener('click', openShortcutsModal);
 document.getElementById('mobile-progress-pill')?.addEventListener('click', () => navigate('#/library'));
 
-// Touch / pointer swipe inside carousels (safe around interactive sliders/simulators)
-let swipeStart = null;
+// Live 1:1 touch / pointer swipe inside carousels (safe around interactive sliders/simulators)
+let swipe = null;
 document.addEventListener('pointerdown', (e) => {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
   const vp = e.target.closest('.carousel-viewport');
   if (!vp || e.target.closest('button, input, select, textarea, label, .sim-card')) return;
-  swipeStart = { x: e.clientX, y: e.clientY, cardId: vp.getAttribute('data-carousel') };
+  const track = vp.querySelector('.carousel-track');
+  if (!track) return;
+  const cardId = vp.getAttribute('data-carousel');
+  swipe = {
+    pointerId: e.pointerId,
+    vp,
+    track,
+    cardId,
+    startX: e.clientX,
+    startY: e.clientY,
+    lastX: e.clientX,
+    startTime: performance.now(),
+    width: vp.clientWidth || 1,
+    cur: ui.slides[cardId] || 0,
+    total: Number(vp.getAttribute('data-total')) || 1,
+    axis: null,
+    dx: 0
+  };
 });
+
+document.addEventListener('pointermove', (e) => {
+  if (!swipe || e.pointerId !== swipe.pointerId) return;
+  const dx = e.clientX - swipe.startX;
+  const dy = e.clientY - swipe.startY;
+  if (!swipe.axis) {
+    if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx) * 1.15) {
+      swipe = null;
+      return;
+    }
+    if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.1) {
+      swipe.axis = 'x';
+      swipe.track.classList.add('is-dragging');
+      try { swipe.vp.setPointerCapture(e.pointerId); } catch {}
+    } else {
+      return;
+    }
+  }
+  swipe.dx = dx;
+  swipe.lastX = e.clientX;
+  const atStart = swipe.cur === 0 && dx > 0;
+  const atEnd = swipe.cur === swipe.total - 1 && dx < 0;
+  const resisted = (atStart || atEnd) ? dx * 0.28 : dx;
+  const pct = (resisted / swipe.width) * 100;
+  swipe.track.style.transform = `translate3d(calc(-${swipe.cur * 100}% + ${pct.toFixed(2)}%), 0, 0)`;
+});
+
+function finishSwipe(e) {
+  if (!swipe || (e && e.pointerId !== swipe.pointerId)) return;
+  const st = swipe;
+  swipe = null;
+  if (st.axis !== 'x') return;
+  st.track.classList.remove('is-dragging');
+  const elapsed = Math.max(16, performance.now() - st.startTime);
+  const velocity = st.dx / elapsed; // px per ms
+  const passedDist = Math.abs(st.dx) > st.width * 0.18;
+  const fastFlick = Math.abs(velocity) > 0.35 && Math.abs(st.dx) > 24;
+  let nextIdx = st.cur;
+  if (passedDist || fastFlick) {
+    nextIdx = st.dx < 0 ? st.cur + 1 : st.cur - 1;
+  }
+  goToSlide(st.cardId, nextIdx);
+}
+
+document.addEventListener('pointerup', finishSwipe);
+document.addEventListener('pointercancel', finishSwipe);
 
 // Live interactive simulator bindings
 document.addEventListener('input', (e) => {
@@ -1306,16 +1407,6 @@ document.addEventListener('click', (e) => {
   if (!btn) return;
   const sim = btn.closest('[data-sim-id]');
   if (sim) handleSimClick(sim, btn.getAttribute('data-sim-btn'));
-});
-document.addEventListener('pointerup', (e) => {
-  if (!swipeStart) return;
-  const dx = e.clientX - swipeStart.x;
-  const dy = e.clientY - swipeStart.y;
-  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
-    const cur = ui.slides[swipeStart.cardId] || 0;
-    goToSlide(swipeStart.cardId, dx < 0 ? cur + 1 : cur - 1);
-  }
-  swipeStart = null;
 });
 
 // Keyboard Shortcuts (matching InstaXiv Vim-style UX)
@@ -1397,23 +1488,6 @@ document.addEventListener('keydown', (e) => {
     }
   }
 });
-
-// Track active card while scrolling Feed
-window.addEventListener('scroll', () => {
-  if (ui.route !== 'feed') return;
-  const cards = document.querySelectorAll('.study-card');
-  let bestId = ui.activeCardId;
-  let bestDist = Infinity;
-  cards.forEach((el) => {
-    const rect = el.getBoundingClientRect();
-    const dist = Math.abs(rect.top - 120);
-    if (dist < bestDist) {
-      bestDist = dist;
-      bestId = el.getAttribute('data-card-id');
-    }
-  });
-  ui.activeCardId = bestId;
-}, { passive: true });
 
 // Re-render equations once deferred KaTeX finishes loading
 window.addEventListener('load', () => {

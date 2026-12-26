@@ -753,7 +753,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   display: flex;
   width: 100%;
   height: 100%;
-  transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+  backface-visibility: hidden;
+  transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.carousel-track.is-dragging {
+  transition: none;
 }
 
 .carousel-slide {
@@ -762,6 +768,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   height: 100%;
   position: relative;
   overflow: hidden;
+  contain: layout paint style;
+  backface-visibility: hidden;
 }
 
 /* Segmented Story Progress Bar */
@@ -804,9 +812,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: rgba(10, 10, 14, 0.56);
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(10, 10, 14, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   color: #fff;
   display: inline-flex;
   align-items: center;
@@ -822,7 +829,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .carousel-arrow:hover {
-  background: rgba(10, 10, 14, 0.82);
+  background: rgba(10, 10, 14, 0.88);
 }
 
 .carousel-arrow.prev { left: 5px; }
@@ -868,8 +875,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   padding: clamp(4px, 1.1cqi, 7px) clamp(9px, 2.5cqi, 16px);
   border-radius: 99px;
   border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(0, 0, 0, 0.18);
-  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.3);
   font-family: var(--font-ui);
   font-size: clamp(10.5px, 2.5cqi, 15px);
   font-weight: 500;
@@ -917,9 +923,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   padding: clamp(6px, 1.7cqi, 11px) clamp(9px, 2.5cqi, 16px);
   margin-bottom: clamp(10px, 3.2cqi, 22px);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(6px);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .cover-metric-val {
@@ -1433,12 +1438,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   width: 32px;
   height: 32px;
   border-radius: 9px;
-  background: rgba(20, 20, 24, 0.78);
+  background: rgba(20, 20, 24, 0.86);
   color: #fff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  backdrop-filter: blur(4px);
   transition: transform 0.15s ease, background 0.15s ease;
 }
 
@@ -1807,8 +1811,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .end-btn {
   padding: clamp(8px, 2cqi, 14px) clamp(9px, 2.4cqi, 16px);
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.15);
   color: #fff;
   font-family: var(--font-ui);
   font-size: clamp(11px, 2.55cqi, 15.5px);
@@ -1817,7 +1821,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   align-items: center;
   justify-content: center;
   gap: 6px;
-  backdrop-filter: blur(6px);
   transition: background 0.15s ease;
 }
 
@@ -2393,6 +2396,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   justify-content: center;
   position: relative;
   padding: 62px 16px 24px;
+  content-visibility: auto;
+  contain-intrinsic-size: 100vw 100dvh;
+  contain: layout paint style;
 }
 
 .flow-card-shell {
@@ -2447,9 +2453,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   display: inline-flex;
   align-items: center;
   justify-content: center;

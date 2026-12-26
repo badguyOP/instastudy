@@ -1,5 +1,5 @@
 // ============================================================
-// InstaStudy Interactive Card Simulators (75 labs across 9 tracks)
+// InstaStudy Interactive Card Simulators (78 labs across 10 tracks)
 // Pure vanilla JS, zero dependencies, instant live feedback.
 // ============================================================
 import { SIMS_MAP as BE_PE_MAP, SIMS_PDF as BE_PE_PDF, renderSim as renderBePe, updateSim as updateBePe, clickSim as clickBePe } from './sim-backend-prompt.js';
@@ -7,6 +7,7 @@ import { SIMS_MAP as P2P_SQL_MAP, SIMS_PDF as P2P_SQL_PDF, renderSim as renderP2
 import { SIMS_MAP as SZ_FMVA_MAP, SIMS_PDF as SZ_FMVA_PDF, renderSim as renderSzFmva, updateSim as updateSzFmva, clickSim as clickSzFmva } from './sim-sizing-fmva.js';
 import { SIMS_MAP as LIFE_INNER_MAP, SIMS_PDF as LIFE_INNER_PDF, renderSim as renderLifeInner, updateSim as updateLifeInner, clickSim as clickLifeInner } from './sim-life-inner.js';
 import { SIMS_MAP as MONEY_MAP, SIMS_PDF as MONEY_PDF, renderSim as renderMoney, updateSim as updateMoney, clickSim as clickMoney } from './sim-money.js';
+import { SIMS_MAP as MKT_MAP, SIMS_PDF as MKT_PDF, renderSim as renderMkt, updateSim as updateMkt, clickSim as clickMkt } from './sim-marketing.js';
 
 export const CARD_SIMS = {
   'sz-11':  { simId: 'sim-tam-sam-som', title: 'Try it: Live TAM → SAM → SOM Filter' },
@@ -26,7 +27,8 @@ export const CARD_SIMS = {
   ...P2P_SQL_MAP,
   ...SZ_FMVA_MAP,
   ...LIFE_INNER_MAP,
-  ...MONEY_MAP
+  ...MONEY_MAP,
+  ...MKT_MAP
 };
 
 export const SIM_PDF_SUMMARY = {
@@ -47,7 +49,8 @@ export const SIM_PDF_SUMMARY = {
   ...P2P_SQL_PDF,
   ...SZ_FMVA_PDF,
   ...LIFE_INNER_PDF,
-  ...MONEY_PDF
+  ...MONEY_PDF,
+  ...MKT_PDF
 };
 
 const slider = (key, label, min, max, step, val, unit = '') => `
@@ -333,6 +336,7 @@ export function renderSimulatorMarkup(simId, cardId) {
         ?? renderSzFmva(simId, cardId)
         ?? renderLifeInner(simId, cardId)
         ?? renderMoney(simId, cardId)
+        ?? renderMkt(simId, cardId)
         ?? '<p class="slide-body-text">Simulator unavailable.</p>';
   }
 
@@ -628,7 +632,8 @@ export function updateSimulator(el) {
         || updateP2pSql(simId, el, helpers)
         || updateSzFmva(simId, el, helpers)
         || updateLifeInner(simId, el, helpers)
-        || updateMoney(simId, el, helpers);
+        || updateMoney(simId, el, helpers)
+        || updateMkt(simId, el, helpers);
       break;
   }
 }
@@ -642,6 +647,7 @@ export function handleSimClick(el, btnAction) {
     || clickSzFmva(simId, el, btnAction, helpers)
     || clickLifeInner(simId, el, btnAction, helpers)
     || clickMoney(simId, el, btnAction, helpers)
+    || clickMkt(simId, el, btnAction, helpers)
   ) {
     return;
   }

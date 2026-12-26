@@ -13,6 +13,7 @@ import { LIFE_CARDS } from './life-cards.js';
 import { INNER_CARDS } from './inner-cards.js';
 import { SQL_CARDS } from './sql-cards.js';
 import { MONEY_CARDS } from './money-cards.js';
+import { MARKETING_CARDS } from './marketing-cards.js';
 import { DEEP_BACKEND } from './deep-backend.js';
 import { DEEP_P2P } from './deep-p2p.js';
 import { DEEP_PROMPT } from './deep-prompt.js';
@@ -64,8 +65,8 @@ function enrichCard(card) {
 }
 
 export const SYLLABUS_META = {
-  title: 'InstaStudy — 9-Track Visual Learning Library',
-  subtitle: '269 visual carousel decks across 9 complete tracks with briefs, diagrams, illustrations, 75 interactive labs, quizzes & PDF export',
+  title: 'InstaStudy — 10-Track Visual Learning Library',
+  subtitle: '278 visual carousel decks across 10 complete tracks with briefs, diagrams, illustrations, 78 interactive labs, quizzes & PDF export',
   isMock: false
 };
 
@@ -79,7 +80,8 @@ export const TRACKS = [
   { id: 'life', label: 'Life & Mental Models' },
   { id: 'inner', label: 'Razors & Inner Game' },
   { id: 'sql', label: 'Big-Co SQL' },
-  { id: 'money', label: 'Money' }
+  { id: 'money', label: 'Money' },
+  { id: 'marketing', label: 'Marketing' }
 ];
 
 export const TOPICS = [
@@ -349,6 +351,23 @@ export const TOPICS = [
     id: 'mn-biases', track: 'money', name: 'Market Biases', monogram: 'ψ',
     accent: '#9f1239', glow: '#fda4af', dot: '#fb7185', tintBg: 'rgba(251, 113, 133, 0.2)',
     pattern: 'dots', gradient: 'radial-gradient(circle at 72% 24%, #881337 0%, #4c0519 52%, #1e050d 100%)'
+  },
+
+  // ---- Track 10: Marketing — Retention, Brand, Offers & Copy (9 Decks) ----
+  {
+    id: 'mkt-growth', track: 'marketing', name: 'Retention & Virality', monogram: '↻',
+    accent: '#059669', glow: '#6ee7b7', dot: '#34d399', tintBg: 'rgba(52, 211, 153, 0.2)',
+    pattern: 'waves', gradient: 'radial-gradient(circle at 30% 24%, #065f46 0%, #022c22 52%, #021a14 100%)'
+  },
+  {
+    id: 'mkt-brand', track: 'marketing', name: 'Brand & Positioning', monogram: '★',
+    accent: '#be123c', glow: '#fda4af', dot: '#fb7185', tintBg: 'rgba(251, 113, 133, 0.2)',
+    pattern: 'orbits', gradient: 'radial-gradient(circle at 74% 24%, #9f1239 0%, #4c0519 52%, #1f0610 100%)'
+  },
+  {
+    id: 'mkt-copy', track: 'marketing', name: 'Offers & Copy', monogram: '✎',
+    accent: '#b45309', glow: '#fde68a', dot: '#fbbf24', tintBg: 'rgba(251, 191, 36, 0.2)',
+    pattern: 'grid', gradient: 'radial-gradient(circle at 72% 24%, #92400e 0%, #451a03 52%, #1d0c04 100%)'
   }
 ];
 
@@ -411,7 +430,11 @@ export const UNITS = [
   { id: 'mn-m2', track: 'money', label: 'Money · M2', title: 'Value Investing Masters (5 decks)' },
   { id: 'mn-m3', track: 'money', label: 'Money · M3', title: 'Risk, Probability & Cycles (5 decks)' },
   { id: 'mn-m4', track: 'money', label: 'Money · M4', title: 'Economic Trade-Offs & Psychology (5 decks)' },
-  { id: 'mn-m5', track: 'money', label: 'Money · M5', title: 'Behavioral Biases in Markets (5 decks)' }
+  { id: 'mn-m5', track: 'money', label: 'Money · M5', title: 'Behavioral Biases in Markets (5 decks)' },
+  // Track 10: Marketing — Retention, Brand, Offers & Copy
+  { id: 'mkt-m1', track: 'marketing', label: 'Mkt · M1', title: 'Retention, Packaging & Virality (3 decks)' },
+  { id: 'mkt-m2', track: 'marketing', label: 'Mkt · M2', title: 'Brand, Positioning & Media (4 decks)' },
+  { id: 'mkt-m3', track: 'marketing', label: 'Mkt · M3', title: 'Offers & Direct Response Copy (2 decks)' }
 ];
 
-export const CARDS = [...BACKEND_CARDS, ...P2P_CARDS, ...PROMPT_CARDS, ...FMVA_CARDS, ...SIZING_CARDS, ...LIFE_CARDS, ...INNER_CARDS, ...SQL_CARDS, ...MONEY_CARDS].map(enrichCard);
+export const CARDS = [...BACKEND_CARDS, ...P2P_CARDS, ...PROMPT_CARDS, ...FMVA_CARDS, ...SIZING_CARDS, ...LIFE_CARDS, ...INNER_CARDS, ...SQL_CARDS, ...MONEY_CARDS, ...MARKETING_CARDS].map(enrichCard);

@@ -310,7 +310,7 @@ export function renderCarousel(card, topic, state, currentSlide, context = 'feed
       <div class="story-progress">
         ${card.slides.map((_, i) => `<span class="story-seg ${i <= currentSlide ? 'done' : ''}"></span>`).join('')}
       </div>
-      <div class="carousel-track" style="transform: translateX(-${currentSlide * 100}%);">
+      <div class="carousel-track" style="transform: translate3d(-${currentSlide * 100}%, 0, 0);">
         ${card.slides.map((s, i) => `<div class="carousel-slide">${renderSlide(s, i, total, card, topic, state)}</div>`).join('')}
       </div>
       <button type="button" class="carousel-arrow prev" data-action="prev-slide" data-card-id="${card.id}" aria-label="Previous slide" ${currentSlide === 0 ? 'disabled' : ''}>${ICONS.chevLeft}</button>
